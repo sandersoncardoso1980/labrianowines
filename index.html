@@ -498,6 +498,35 @@ footer .big{will-change:transform}
   .manifesto img,.portals,.quiz-side img{transform:none}
   .bottles-wrap{height:auto}.bottles-stage{position:static;height:auto;padding:36px 0 20px}
 }
+/* ===== seletor de idiomas: pílula de vidro do labirinto =====
+   Discreto no header, nas cores da casa: vidro esmeralda/cobalto, fio
+   dourado e um cursor dourado que desliza entre PT · ES · EN. */
+.lang-switch{position:relative;display:flex;align-items:stretch;flex:none;width:132px;height:38px;
+  padding:3px;border-radius:999px;border:1px solid rgba(201,162,75,.45);
+  background:linear-gradient(120deg,rgba(6,46,51,.72),rgba(4,18,15,.62) 55%,rgba(18,60,140,.55));
+  backdrop-filter:blur(10px);box-shadow:0 6px 22px rgba(0,0,0,.42),inset 0 1px 0 rgba(244,236,217,.14);
+  transition:border-color .3s,box-shadow .3s}
+.lang-switch:hover{border-color:rgba(232,200,119,.8);
+  box-shadow:0 8px 26px rgba(0,0,0,.5),0 0 18px rgba(47,123,255,.22),inset 0 1px 0 rgba(244,236,217,.18)}
+.lang-thumb{position:absolute;top:3px;left:3px;height:calc(100% - 6px);width:calc((100% - 6px)/3);
+  border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold) 58%,var(--bronze));
+  box-shadow:0 4px 14px rgba(201,162,75,.5),inset 0 1px 0 rgba(255,255,255,.45);
+  transition:transform .55s cubic-bezier(.22,1.35,.36,1)}
+.lang-switch[data-active="es"] .lang-thumb{transform:translateX(100%)}
+.lang-switch[data-active="en"] .lang-thumb{transform:translateX(200%)}
+.lang-btn{position:relative;z-index:1;flex:1;min-height:0;padding:0;border:0;border-radius:999px;
+  background:transparent;color:rgba(244,236,217,.72);font-size:10.5px;font-weight:800;
+  letter-spacing:.16em;text-indent:.16em;transition:color .3s}
+.lang-btn:hover{color:#fff}
+.lang-btn.is-active{color:#1a1206}
+.lang-btn:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+@media(max-width:560px){
+  header{padding-inline:16px;gap:10px}
+  .logo{font-size:13px;letter-spacing:.26em}
+  .logo small{font-size:7.5px;letter-spacing:.3em}
+  .lang-switch{width:118px;height:36px}
+}
+@media(prefers-reduced-motion:reduce){.lang-thumb{transition:none}}
 </style>
 </head>
 <body>
@@ -562,6 +591,12 @@ footer .big{will-change:transform}
   <nav>
     <a href="#colecao" data-ga-cta="nav:colecao">Os 5 vinhos</a><a href="#quiz" data-ga-cta="nav:quiz">Sua saída</a><a href="#caminho" data-ga-cta="nav:caminho">O caminho</a><a href="#abertura" data-ga-cta="nav:abertura">19.02.27</a>
   </nav>
+  <div class="lang-switch" id="langSwitch" data-active="pt" role="group" aria-label="Idioma">
+    <span class="lang-thumb" aria-hidden="true"></span>
+    <button type="button" class="lang-btn is-active" data-lang="pt" aria-pressed="true" data-ga-cta="idioma:pt">PT</button>
+    <button type="button" class="lang-btn" data-lang="es" aria-pressed="false" data-ga-cta="idioma:es">ES</button>
+    <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" data-ga-cta="idioma:en">EN</button>
+  </div>
 </header>
 
 <!-- HERO -->
@@ -604,6 +639,7 @@ footer .big{will-change:transform}
   </div>
   <p class="scroll-hint">Role e percorra o labirinto ↓</p>
 </div>
+
 
 <section class="value-strip" aria-label="O produto, em resumo" style="padding-top:0;padding-bottom:0">
   <div class="value-grid">
@@ -977,12 +1013,385 @@ footer .big{will-change:transform}
 <div class="toast" id="toast" role="status" aria-live="polite">Mensagem copiada — cole na DM do @labriano_wines 🌀</div>
 
 <script>
-// marquee
-(function(){
-  var phrases=["Cuanto más miras, más cosas aparecen","Mirar de cerca puede llevarte bastante lejos","No busques entenderlo todo","Baco sabe cosas","5 formas de perderse","El laberinto se abre · 19.02.27"];
-  var html=phrases.map(function(p){return "<span>"+p+" <i>🌀</i></span>"}).join("");
-  document.getElementById("marquee").innerHTML=html+html;
+// ===== idiomas: PT · ES · EN (seletor discreto no header) =====
+// Traduz a página inteira — copy, CTAs, painel, quiz e as mensagens
+// prontas da DM — e lembra a escolha no aparelho (localStorage).
+// Textos estáticos: dicionário por fragmento de texto original (PT);
+// textos dinâmicos: modelos UI/MSG abaixo, sempre no idioma escolhido.
+var currentLang="pt";
+try{
+  var savedLang=localStorage.getItem("labriano-lang");
+  if(savedLang==="pt"||savedLang==="es"||savedLang==="en")currentLang=savedLang;
+}catch(e){}
+var TR={
+"Os 5 vinhos":["Los 5 vinos","The 5 wines"],
+"Sua saída":["Tu salida","Your way out"],
+"O caminho":["El camino","The journey"],
+"Vinhos argentinos · Pré-lançamento":["Vinos argentinos · Prelanzamiento","Argentine wines · Pre-launch"],
+"Vinhos de Mendoza chegando ao Brasil":["Vinos de Mendoza llegando a Brasil","Wines from Mendoza, arriving in Brazil"],
+"— 5 variedades: Petit Verdot 2023, Cabernet Franc 2025, Rosé de Malbec 2025, Chardonnay 2026 e Malbec 2023.":["— 5 variedades: Petit Verdot 2023, Cabernet Franc 2025, Rosé de Malbec 2025, Chardonnay 2026 y Malbec 2023.","— 5 varieties: Petit Verdot 2023, Cabernet Franc 2025, Rosé de Malbec 2025, Chardonnay 2026 and Malbec 2023."],
+"Pré-lançamento, abertura 19.02.27.":["Prelanzamiento, apertura 19.02.27.","Pre-launch, opening 19.02.27."],
+"Ainda não estão à venda: quem entra na lista de espera, brinda primeiro.":["Todavía no están a la venta: quien entra en la lista de espera, brinda primero.","Not on sale yet: join the waitlist and be the first to raise a glass."],
+"Entrar na lista pelo Instagram ↓":["Entrar en la lista por Instagram ↓","Join the waitlist on Instagram ↓"],
+"Descobrir minha variedade":["Descubrir mi variedad","Find my variety"],
+"A lista de espera vive no":["La lista de espera vive en","The waitlist lives on"],
+"— é pela DM que a sua entrada é confirmada.":["— es por DM que se confirma tu entrada.","— your place is confirmed by DM."],
+"Prepare sua mensagem em 10 segundos ↓":["Prepará tu mensaje en 10 segundos ↓","Prepare your message in 10 seconds ↓"],
+"Abertura anunciada":["Apertura anunciada","Announced opening"],
+"5 vinhos":["5 vinos","5 wines"],
+"Tintos, rosé e branco":["Tintos, rosé y blanco","Reds, rosé and white"],
+"dias para a abertura":["días para la apertura","days to the opening"],
+"Role e percorra o labirinto ↓":["Deslizá y recorré el laberinto ↓","Scroll and walk the labyrinth ↓"],
+"O que é":["Qué es","What it is"],
+"Vinhos Labriano.":["Vinos Labriano.","Labriano wines."],
+"Cinco variedades na estreia: Petit Verdot 2023, Cabernet Franc 2025, Rosé de Malbec 2025, Chardonnay 2026 e Malbec 2023 — com 94 e 93 pontos no Descorchados 2027.":["Cinco variedades en el debut: Petit Verdot 2023, Cabernet Franc 2025, Rosé de Malbec 2025, Chardonnay 2026 y Malbec 2023 — con 94 y 93 puntos en Descorchados 2027.","Five varieties at debut: Petit Verdot 2023, Cabernet Franc 2025, Rosé de Malbec 2025, Chardonnay 2026 and Malbec 2023 — scoring 94 and 93 points in Descorchados 2027."],
+"De onde vem":["De dónde viene","Where it comes from"],
+"São Paulo, Brasil":["São Paulo, Brasil","São Paulo, Brazil"],
+"— com o Chardonnay La Carrera, do Valle de Uco — a caminho de":["— con el Chardonnay La Carrera, del Valle de Uco — rumbo a","— with the La Carrera Chardonnay, from the Uco Valley — on its way to"],
+"Quando chega":["Cuándo llega","When it arrives"],
+"Pré-lançamento.":["Prelanzamiento.","Pre-launch."],
+"A abertura está anunciada para":["La apertura está anunciada para el","The opening is announced for"],
+". Por enquanto, os vinhos ainda não estão à venda.":[". Por ahora, los vinos todavía no están a la venta.",". For now, the wines are not on sale yet."],
+"Como garantir":["Cómo asegurar tu lugar","How to secure yours"],
+"A":["La","The"],
+"lista de espera":["lista de espera","waitlist"],
+"é no Instagram: chame o":["es en Instagram: escribile a","is on Instagram: message"],
+"na DM e seja avisado primeiro quando a venda abrir.":["por DM y enterate primero cuando abra la venta.","by DM and be the first to know when sales open."],
+"Mensagem pronta ↓":["Mensaje listo ↓","Ready-made message ↓"],
+"Quanto mais você olha, mais coisas aparecem. É assim com um grande vinho — e com esta página.":["Así es con un gran vino — y con esta página.","The more you look, the more appears. That's how it is with a great wine — and with this page."],
+"Olhar de perto pode te levar bem longe. De Mendoza a São Paulo, por exemplo.":["De Mendoza a São Paulo, por ejemplo.","Looking closely can take you very far. From Mendoza to São Paulo, for instance."],
+"Não tente entender tudo. Alguns vinhos não se explicam: se atravessam.":["Algunos vinos no se explican: se atraviesan.","Don't try to understand everything. Some wines aren't explained: they're crossed."],
+"A coleção · 5 formas de perderse":["La colección · 5 formas de perderse","The collection · 5 ways to get lost"],
+"Cinco caminhos.":["Cinco caminos.","Five paths."],
+"Nenhum deles é o óbvio.":["Ninguno es el obvio.","None of them is the obvious one."],
+"A Labriano nasce com":["Labriano nace con","Labriano is born with"],
+"cinco vinhos — três tintos, um rosé e um branco":["cinco vinos — tres tintos, un rosé y un blanco","five wines — three reds, a rosé and a white"],
+"— cada um, uma porta do labirinto. Ainda sem preço, sem prateleira, sem atalho: só a arte, a origem e a vontade de ser um dos primeiros a atravessar.":["— cada uno, una puerta del laberinto. Todavía sin precio, sin góndola, sin atajo: solo el arte, el origen y las ganas de ser de los primeros en atravesar.","— each one a door in the labyrinth. No price yet, no shelf, no shortcut: just the art, the origin and the urge to be among the first to cross."],
+"Ilustração no estilo surrealista da marca. Logo abaixo, as garrafas oficiais — imagem real da Labriano, com safras e pontuações.":["Ilustración en el estilo surrealista de la marca. Abajo, las botellas oficiales — imagen real de Labriano, con cosechas y puntajes.","Illustration in the brand's surrealist style. Below, the official bottles — a real Labriano image, with vintages and scores."],
+"As garrafas oficiais, atravessando o labirinto.":["Las botellas oficiales, atravesando el laberinto.","The official bottles, crossing the labyrinth."],
+"Role: as garrafas avançam, o camaleão atravessa e muda de cor":["Deslizá: las botellas avanzan, el camaleón atraviesa y cambia de color","Scroll: the bottles advance, the chameleon crosses and changes colour"],
+"Vinho tinto":["Vino tinto","Red wine"],
+"Vinho rosé":["Vino rosé","Rosé wine"],
+"Vinho branco":["Vino blanco","White wine"],
+"Garrafas e selos recortados da imagem oficial da Labriano: Petit Verdot 2023 e Cabernet Franc 2025 pontuados no Descorchados 2027.":["Botellas y sellos recortados de la imagen oficial de Labriano: Petit Verdot 2023 y Cabernet Franc 2025 puntuados en Descorchados 2027.","Bottles and seals cut from Labriano's official image: Petit Verdot 2023 and Cabernet Franc 2025 scored in Descorchados 2027."],
+"Alguma garrafa chamou você pelo nome?":["¿Alguna botella te llamó por tu nombre?","Did a bottle call you by name?"],
+"Manifestar interesse na minha variedade ↓":["Manifestar interés en mi variedad ↓","Show interest in my variety ↓"],
+"Vinho tinto · Safra 2023":["Vino tinto · Cosecha 2023","Red wine · 2023 vintage"],
+"o caminho mais fundo":["el camino más profundo","the deepest path"],
+"Para quem não tem medo do escuro do labirinto. A porta de quem coleciona intensidade e entra sem pedir licença.":["Para quien no le teme a la oscuridad del laberinto. La puerta de quien colecciona intensidad y entra sin pedir permiso.","For those unafraid of the labyrinth's dark. The door for intensity collectors who walk in without asking permission."],
+"94 pontos · Descorchados 2027":["94 puntos · Descorchados 2027","94 points · Descorchados 2027"],
+"Tenho interesse no Petit Verdot →":["Me interesa el Petit Verdot →","I'm interested in the Petit Verdot →"],
+"Vinho tinto · Safra 2025":["Vino tinto · Cosecha 2025","Red wine · 2025 vintage"],
+"a curva inesperada":["la curva inesperada","the unexpected curve"],
+"Para quem já conhece os clássicos e procura a virada que ninguém viu. Elegância com um segredo guardado.":["Para quien ya conoce los clásicos y busca el giro que nadie vio. Elegancia con un secreto guardado.","For those who know the classics and seek the turn nobody saw. Elegance with a secret kept."],
+"93 pontos · Descorchados 2027":["93 puntos · Descorchados 2027","93 points · Descorchados 2027"],
+"Tenho interesse no Cabernet Franc →":["Me interesa el Cabernet Franc →","I'm interested in the Cabernet Franc →"],
+"Vinho rosé · Safra 2025":["Vino rosé · Cosecha 2025","Rosé wine · 2025 vintage"],
+"a luz entre as folhas":["la luz entre las hojas","the light between the leaves"],
+"Para os dias em que o labirinto pede leveza sem perder o mistério. A porta que brilha no meio da mata.":["Para los días en que el laberinto pide liviandad sin perder el misterio. La puerta que brilla en medio de la selva.","For days when the labyrinth asks for lightness without losing its mystery. The door that glows in the middle of the jungle."],
+"Tenho interesse no Rosé de Malbec →":["Me interesa el Rosé de Malbec →","I'm interested in the Rosé de Malbec →"],
+"Vinho branco · Safra 2026":["Vino blanco · Cosecha 2026","White wine · 2026 vintage"],
+"a saída dourada":["la salida dorada","the golden exit"],
+"Chardonnay":["Chardonnay","Chardonnay"],
+", do Valle de Uco — o portal de luz no fim da espiral, para quem brinda olhando o horizonte.":[", del Valle de Uco — el portal de luz al final de la espiral, para quien brinda mirando el horizonte.",", from the Uco Valley — the portal of light at the end of the spiral, for those who toast facing the horizon."],
+"Tenho interesse no Chardonnay →":["Me interesa el Chardonnay →","I'm interested in the Chardonnay →"],
+"o coração do labirinto":["el corazón del laberinto","the heart of the labyrinth"],
+"A uva-assinatura de Mendoza no centro da espiral. Se você só puder escolher uma porta, é por aqui que a história começa.":["La uva insignia de Mendoza en el centro de la espiral. Si solo podés elegir una puerta, por acá empieza la historia.","Mendoza's signature grape at the centre of the spiral. If you can only choose one door, this is where the story begins."],
+"Tenho interesse no Malbec →":["Me interesa el Malbec →","I'm interested in the Malbec →"],
+"Lista de espera · canal oficial":["Lista de espera · canal oficial","Waitlist · official channel"],
+"Sua mensagem,":["Tu mensaje,","Your message,"],
+"pronta para a DM":["listo para el DM","ready for the DM"],
+"São":["Son","It's"],
+"três passos":["tres pasos","three steps"],
+": escolha a variedade, copie a mensagem pronta e envie pela DM do":[": elegí la variedad, copiá el mensaje listo y envialo por DM a",": choose the variety, copy the ready-made message and send it by DM to"],
+". É lá — e só lá — que a Labriano confirma a sua entrada na lista.":[". Es ahí — y solo ahí — donde Labriano confirma tu entrada en la lista.",". That is where — and only where — Labriano confirms your place on the list."],
+"Selecione a variedade":["Elegí la variedad","Select the variety"],
+"(opcional — toque de novo para desmarcar)":["(opcional — tocá de nuevo para desmarcar)","(optional — tap again to deselect)"],
+"Nenhuma variedade selecionada — a mensagem vai genérica.":["Ninguna variedad seleccionada — el mensaje va genérico.","No variety selected — the message stays generic."],
+"Copie a mensagem pronta":["Copiá el mensaje listo","Copy the ready-made message"],
+"Olá, Labriano! Quero entrar na lista de espera e ser avisado quando a venda abrir. A abertura é 19.02.27, certo?":["¡Hola, Labriano! Quiero entrar en la lista de espera y que me avisen cuando abra la venta. La apertura es el 19.02.27, ¿cierto?","Hi, Labriano! I'd like to join the waitlist and be notified when sales open. The opening is on 19.02.27, right?"],
+"Abra o Instagram e cole a mensagem na DM do @labriano_wines.":["Abrí Instagram y pegá el mensaje en el DM de @labriano_wines.","Open Instagram and paste the message into @labriano_wines' DMs."],
+"Copiar mensagem":["Copiar mensaje","Copy message"],
+"Abrir o Instagram →":["Abrir Instagram →","Open Instagram →"],
+"Importante:":["Importante:","Important:"],
+"copiar a mensagem não é inscrição. A entrada na lista":["copiar el mensaje no es inscribirse. La entrada en la lista","copying the message is not signing up. Your place on the list"],
+"só é confirmada pela Labriano":["solo la confirma Labriano","is only confirmed by Labriano"],
+", na conversa do Instagram — esta página apenas deixa a mensagem pronta, sem cadastro próprio.":[", en la conversación de Instagram — esta página solo deja el mensaje listo, sin registro propio.",", in the Instagram conversation — this page only prepares the message, with no sign-up of its own."],
+"Monte o seu caminho":["Armá tu camino","Build your path"],
+"Encontre sua saída":["Encontrá tu salida","Find your way out"],
+"do labirinto":["del laberinto","of the labyrinth"],
+"Três perguntas. Nenhuma resposta errada — só a variedade que combina com o seu jeito de se perder. No fim, deixamos pronta a mensagem para você manifestar interesse nela, direto na DM da Labriano.":["Tres preguntas. Ninguna respuesta incorrecta — solo la variedad que combina con tu forma de perderte. Al final, dejamos listo el mensaje para manifestar tu interés, directo en el DM de Labriano.","Three questions. No wrong answers — just the variety that matches your way of getting lost. At the end, we prepare the message for you to show interest, straight into Labriano's DMs."],
+"1. Como você entra numa noite que promete?":["1. ¿Cómo entrás en una noche que promete?","1. How do you walk into a promising night?"],
+"Pelo centro, sem rodeio":["Por el centro, sin rodeos","Straight through the centre"],
+"Quero o clássico bem feito, na mesa certa":["Quiero el clásico bien hecho, en la mesa justa","I want the classic done right, at the right table"],
+"Pela porta mais escura":["Por la puerta más oscura","Through the darkest door"],
+"Intensidade primeiro, perguntas depois":["Intensidad primero, preguntas después","Intensity first, questions later"],
+"Pela luz da tarde":["Por la luz de la tarde","Through the afternoon light"],
+"Leveza, conversa boa e taça sempre cheia":["Liviandad, buena charla y copa siempre llena","Lightness, good conversation and a glass always full"],
+"Pelo caminho dourado":["Por el camino dorado","Down the golden path"],
+"Brinde elegante, olhar no horizonte":["Brindis elegante, mirada en el horizonte","An elegant toast, eyes on the horizon"],
+"2. O que você procura num vinho que ninguém conhece ainda?":["2. ¿Qué buscás en un vino que nadie conoce todavía?","2. What do you look for in a wine nobody knows yet?"],
+"A curva que ninguém viu":["La curva que nadie vio","The curve nobody saw"],
+"Descobrir antes de todo mundo":["Descubrirlo antes que todos","Discover it before everyone else"],
+"Profundidade de verdade":["Profundidad de verdad","Real depth"],
+"Um vinho que encara você de volta":["Un vino que te mira de frente","A wine that stares back at you"],
+"A assinatura da origem":["La firma del origen","The signature of its origin"],
+"Mendoza falando alto e claro":["Mendoza hablando alto y claro","Mendoza speaking loud and clear"],
+"Um segredo refrescante":["Un secreto refrescante","A refreshing secret"],
+"Para compartilhar sem cerimônia":["Para compartir sin ceremonia","To share without ceremony"],
+"3. Quando o labirinto abrir, você quer estar…":["3. Cuando abra el laberinto, querés estar…","3. When the labyrinth opens, you want to be…"],
+"Na primeira fileira, taça na mão":["En primera fila, copa en mano","Front row, glass in hand"],
+"Presença confirmada desde já":["Presencia confirmada desde ya","Counted in from the start"],
+"Contando a história pros amigos":["Contándole la historia a tus amigos","Telling the story to your friends"],
+"“Eu conheci antes de lançar”":["“Yo lo conocí antes del lanzamiento”","“I knew it before it launched”"],
+"Com a garrafa guardada pra ocasião certa":["Con la botella guardada para la ocasión justa","With the bottle saved for the right occasion"],
+"Colecionar o começo de uma marca":["Coleccionar el comienzo de una marca","Collecting the beginning of a brand"],
+"Perdido lá dentro, de propósito":["Perdido ahí adentro, a propósito","Lost inside, on purpose"],
+"Sem pressa nenhuma de sair":["Sin ninguna prisa por salir","In no hurry at all to leave"],
+"Sua saída do labirinto":["Tu salida del laberinto","Your way out of the labyrinth"],
+"Mensagem pronta para a DM":["Mensaje listo para el DM","Ready-made message for the DM"],
+"Copie a mensagem":["Copiá el mensaje","Copy the message"],
+"Abra o Instagram":["Abrí Instagram","Open Instagram"],
+"Cole na DM do @labriano_wines":["Pegalo en el DM de @labriano_wines","Paste it into @labriano_wines' DMs"],
+"Manifestar interesse no Instagram →":["Manifestar interés en Instagram →","Show interest on Instagram →"],
+"copiar a mensagem não é inscrição — a entrada na lista só é confirmada pela Labriano, na DM do Instagram.":["copiar el mensaje no es inscribirse — la entrada en la lista solo la confirma Labriano, en el DM de Instagram.","copying the message is not signing up — your place on the list is only confirmed by Labriano, in the Instagram DMs."],
+"Ver minha recomendação no painel de interesse ↓":["Ver mi recomendación en el panel de interés ↓","See my recommendation in the interest panel ↓"],
+"Percorrer de novo":["Recorrer de nuevo","Walk it again"],
+"De Mendoza ao Brasil":["De Mendoza a Brasil","From Mendoza to Brazil"],
+"O labirinto já está":["El laberinto ya está","The labyrinth is already"],
+"em movimento":["en movimiento","in motion"],
+"Não é promessa vazia: a marca já mostrou os rótulos tomando forma, o envase acontecendo e o embarque rumo ao Brasil anunciado.":["No es una promesa vacía: la marca ya mostró las etiquetas tomando forma, el envasado en marcha y el embarque rumbo a Brasil anunciado.","No empty promise: the brand has already shown the labels taking shape, bottling under way and the shipment to Brazil announced."],
+"Você está vendo o começo — antes de todo mundo.":["Estás viendo el comienzo — antes que todos.","You're seeing the beginning — before everyone else."],
+"Passo um":["Paso uno","Step one"],
+"É de lá que a Labriano parte — com o Chardonnay de La Carrera, no Valle de Uco, entre as cinco variedades da estreia.":["De ahí parte Labriano — con el Chardonnay de La Carrera, en el Valle de Uco, entre las cinco variedades del debut.","That's where Labriano sets out from — with the La Carrera Chardonnay, in the Uco Valley, among the five debut varieties."],
+"Passo dois":["Paso dos","Step two"],
+"OS RÓTULOS NASCEM":["NACEN LAS ETIQUETAS","THE LABELS ARE BORN"],
+"“Labriano va tomando forma”: impressão e rotulagem já registradas pela marca. Cada detalhe conta —":["“Labriano va tomando forma”: impresión y etiquetado ya registrados por la marca. Cada detalle cuenta —","“Labriano va tomando forma”: printing and labelling already documented by the brand. Every detail counts —"],
+"Passo três":["Paso tres","Step three"],
+"RUMO AO BRASIL":["RUMBO A BRASIL","BOUND FOR BRAZIL"],
+"“Labriano pronto para embarcar rumo ao Brasil. Ansiosos e felizes por ver um sonho se tornando realidade.” 🇦🇷 → 🇧🇷":["“Labriano listo para embarcar rumbo a Brasil. Ansiosos y felices por ver un sueño hacerse realidad.” 🇦🇷 → 🇧🇷","“Labriano ready to ship to Brazil. Eager and happy to see a dream come true.” 🇦🇷 → 🇧🇷"],
+"Passo quatro":["Paso cuatro","Step four"],
+"A data está na bio da marca. Quem estiver dentro antes, atravessa primeiro.":["La fecha está en la bio de la marca. Quien esté adentro antes, atraviesa primero.","The date is in the brand's bio. Those inside early cross first."],
+"A travessia se acompanha de dentro.":["La travesía se sigue desde adentro.","The crossing is followed from inside."],
+"Segue o @labriano_wines e chama na DM para entrar na lista — é lá que cada passo do caminho é anunciado primeiro.":["Seguí a @labriano_wines y escribile por DM para entrar en la lista — es ahí donde cada paso del camino se anuncia primero.","Follow @labriano_wines and message them by DM to join the list — that's where every step of the journey is announced first."],
+"Acompanhar no Instagram →":["Seguirlo en Instagram →","Follow along on Instagram →"],
+"Escassez honesta":["Escasez honesta","Honest scarcity"],
+"Ainda não dá":["Todavía no se puede","You can't buy it"],
+"para comprar.":["comprar.","yet."],
+"E é aí que mora o desejo.":["Y ahí vive el deseo.","And that's where desire lives."],
+"Pré-lançamento de verdade:":["Prelanzamiento de verdad:","A true pre-launch:"],
+"sem loja, sem preço publicado, sem prateleira. Só quem acompanha de perto fica sabendo primeiro.":["sin tienda, sin precio publicado, sin góndola. Solo quien sigue de cerca se entera primero.","no shop, no published price, no shelf. Only those following closely hear first."],
+"Uma marca nascendo:":["Una marca naciendo:","A brand being born:"],
+"entrar agora é fazer parte da primeira página da história — não da centésima.":["entrar ahora es ser parte de la primera página de la historia — no de la centésima.","joining now means being part of the first page of the story — not the hundredth."],
+"Arte antes do rótulo:":["Arte antes que la etiqueta:","Art before the label:"],
+"o universo surrealista do @labriano_wines já é colecionável no feed. Imagine na sua adega.":["el universo surrealista de @labriano_wines ya es coleccionable en el feed. Imaginate en tu cava.","the surrealist universe of @labriano_wines is already collectible in the feed. Imagine it in your cellar."],
+"Um único canal:":["Un único canal:","A single channel:"],
+"o Instagram da marca. Seguir e chamar na DM é, hoje, a única porta de entrada — e a mensagem já vai pronta daqui.":["el Instagram de la marca. Seguir y escribir por DM es, hoy, la única puerta de entrada — y el mensaje ya sale listo de acá.","the brand's Instagram. Following and messaging by DM is, today, the only door in — and the message leaves here ready-made."],
+"Quero estar entre os primeiros →":["Quiero estar entre los primeros →","I want to be among the first →"],
+"Falta pouco para":["Falta poco para","It won't be long until you can"],
+"se perder de verdade":["perderte de verdad","truly get lost"],
+"Dias":["Días","Days"],
+"Horas":["Horas","Hours"],
+"Minutos":["Minutos","Minutes"],
+"Segundos":["Segundos","Seconds"],
+"Até lá, o caminho é um só:":["Hasta entonces, el camino es uno solo:","Until then, there is only one path:"],
+"entrar na lista pelo Instagram":["entrar en la lista por Instagram","join the waitlist on Instagram"],
+"e esperar a porta abrir por dentro.":["y esperar a que la puerta abra desde adentro.","and wait for the door to open from inside."],
+"Entrar na lista antes da abertura →":["Entrar en la lista antes de la apertura →","Join the waitlist before the opening →"],
+"Antes de atravessar":["Antes de atravesar","Before you cross"],
+"Perguntas de quem":["Preguntas de quien","Questions from those"],
+"já está na porta":["ya está en la puerta","already at the door"],
+"Como entro na lista de espera?":["¿Cómo entro en la lista de espera?","How do I join the waitlist?"],
+"Pelo Instagram, o canal oficial da Labriano:":["Por Instagram, el canal oficial de Labriano:","Through Instagram, Labriano's official channel:"],
+"prepare sua mensagem aqui":["prepará tu mensaje acá","prepare your message here"],
+", copie e cole na DM do @labriano_wines. Se já sabe a variedade que quer, diga na mensagem — a marca confirma a sua entrada na lista por lá.":[", copialo y pegalo en el DM de @labriano_wines. Si ya sabés qué variedad querés, decilo en el mensaje — la marca confirma tu entrada en la lista por ahí.",", copy it and paste it into @labriano_wines' DMs. If you already know which variety you want, say so in the message — the brand confirms your place on the list there."],
+"Já dá para comprar Labriano?":["¿Ya se puede comprar Labriano?","Can I buy Labriano already?"],
+"Ainda não. A marca está em pré-lançamento, com abertura anunciada para 19.02.27 (Mendoza · São Paulo). Hoje, o caminho é seguir o @labriano_wines e chamar na DM para entrar na lista dos primeiros a saber.":["Todavía no. La marca está en prelanzamiento, con apertura anunciada para el 19.02.27 (Mendoza · São Paulo). Hoy, el camino es seguir a @labriano_wines y escribir por DM para entrar en la lista de los primeros en saber.","Not yet. The brand is in pre-launch, with the opening announced for 19.02.27 (Mendoza · São Paulo). Today, the path is to follow @labriano_wines and message by DM to join the list of the first to know."],
+"Quais são as variedades?":["¿Cuáles son las variedades?","What are the varieties?"],
+"Cinco: Petit Verdot 2023 (94 pontos no Descorchados 2027), Cabernet Franc 2025 (93 pontos), Rosé de Malbec 2025, Chardonnay 2026 — citado pela marca como Chardonnay La Carrera, do Valle de Uco — e Malbec 2023.":["Cinco: Petit Verdot 2023 (94 puntos en Descorchados 2027), Cabernet Franc 2025 (93 puntos), Rosé de Malbec 2025, Chardonnay 2026 — citado por la marca como Chardonnay La Carrera, del Valle de Uco — y Malbec 2023.","Five: Petit Verdot 2023 (94 points in Descorchados 2027), Cabernet Franc 2025 (93 points), Rosé de Malbec 2025, Chardonnay 2026 — referred to by the brand as La Carrera Chardonnay, from the Uco Valley — and Malbec 2023."],
+"Quanto vai custar?":["¿Cuánto va a costar?","How much will it cost?"],
+"Preço ainda não foi divulgado pela marca — e a gente não inventa. Quem estiver no labirinto (Instagram/DM) recebe a informação em primeira mão quando ela existir.":["El precio todavía no fue divulgado por la marca — y nosotros no lo inventamos. Quien esté en el laberinto (Instagram/DM) recibe la información de primera mano cuando exista.","The price hasn't been announced by the brand yet — and we don't invent it. Those inside the labyrinth (Instagram/DM) will get the information first-hand when it exists."],
+"Onde a Labriano vai estar?":["¿Dónde va a estar Labriano?","Where will Labriano be?"],
+"A bio da marca anuncia “Mendoza · São Paulo”. Endereço de loja e canais de venda ainda não foram publicados; o canal oficial confirmado é o Instagram @labriano_wines.":["La bio de la marca anuncia “Mendoza · São Paulo”. La dirección de la tienda y los canales de venta todavía no fueron publicados; el canal oficial confirmado es el Instagram @labriano_wines.","The brand's bio announces “Mendoza · São Paulo”. A shop address and sales channels haven't been published yet; the confirmed official channel is Instagram @labriano_wines."],
+"Página de pré-lançamento. As garrafas da coleção são da imagem oficial da Labriano (safras e selos Descorchados 2027 conforme o material da marca); as demais imagens são ilustrações no estilo surrealista do @labriano_wines. Preços e canais de venda serão anunciados pela própria Labriano.":["Página de prelanzamiento. Las botellas de la colección son de la imagen oficial de Labriano (cosechas y sellos Descorchados 2027 según el material de la marca); las demás imágenes son ilustraciones en el estilo surrealista de @labriano_wines. Los precios y canales de venta serán anunciados por la propia Labriano.","Pre-launch page. The collection bottles come from Labriano's official image (vintages and Descorchados 2027 seals as in the brand's material); the other images are illustrations in @labriano_wines' surrealist style. Prices and sales channels will be announced by Labriano itself."],
+"Lista de espera →":["Lista de espera →","Waitlist →"],
+"Mensagem copiada — cole na DM do @labriano_wines 🌀":["Mensaje copiado — pegalo en el DM de @labriano_wines 🌀","Message copied — paste it into @labriano_wines' DMs 🌀"]
+};
+var ATTR_TR={
+"Ilustração surrealista no estilo da marca: mão gigante de bronze com anel-orbe azul, fitas azuis de labirinto em espiral, homem de terno sobre a cabeça de um puma entre folhas tropicais":["Ilustración surrealista en el estilo de la marca: mano gigante de bronce con anillo-orbe azul, cintas azules de laberinto en espiral, hombre de traje sobre la cabeza de un puma entre hojas tropicales","Surrealist illustration in the brand's style: a giant bronze hand with a blue orb-ring, blue labyrinth ribbons in a spiral, a suited man atop a puma's head among tropical leaves"],
+"O produto, em resumo":["El producto, en resumen","The product, in short"],
+"Manifesto":["Manifiesto","Manifesto"],
+"Ilustração surrealista no estilo da marca: mãos ornamentais gigantes segurando um binóculo com olhos humanos sobre montanhas verdes e um caminho azul em espiral":["Ilustración surrealista en el estilo de la marca: manos ornamentales gigantes sosteniendo un binocular con ojos humanos sobre montañas verdes y un camino azul en espiral","Surrealist illustration in the brand's style: giant ornamental hands holding binoculars with human eyes over green mountains and a blue spiral path"],
+"Ilustração surrealista no estilo da marca: cinco portais de labirinto com brilhos violeta, vermelho, roxo, rosé e dourado entre folhas tropicais":["Ilustración surrealista en el estilo de la marca: cinco portales de laberinto con brillos violeta, rojo, púrpura, rosé y dorado entre hojas tropicales","Surrealist illustration in the brand's style: five labyrinth portals glowing violet, red, purple, rosé and gold among tropical leaves"],
+"Garrafa oficial Labriano Petit Verdot 2023 deitada, rótulo surrealista violeta com coruja e mata tropical":["Botella oficial Labriano Petit Verdot 2023 acostada, etiqueta surrealista violeta con búho y selva tropical","Official Labriano Petit Verdot 2023 bottle lying down, violet surrealist label with an owl and tropical jungle"],
+"Selo dourado Descorchados 2027 — 94 pontos":["Sello dorado Descorchados 2027 — 94 puntos","Golden Descorchados 2027 seal — 94 points"],
+"Garrafa oficial Labriano Cabernet Franc 2025 deitada, rótulo surrealista azul e verde com coruja":["Botella oficial Labriano Cabernet Franc 2025 acostada, etiqueta surrealista azul y verde con búho","Official Labriano Cabernet Franc 2025 bottle lying down, blue and green surrealist label with an owl"],
+"Selo dourado Descorchados 2027 — 93 pontos":["Sello dorado Descorchados 2027 — 93 puntos","Golden Descorchados 2027 seal — 93 points"],
+"Garrafa oficial Labriano Rosé de Malbec 2025 deitada, vinho rosé translúcido e rótulo surrealista rosa":["Botella oficial Labriano Rosé de Malbec 2025 acostada, vino rosé translúcido y etiqueta surrealista rosa","Official Labriano Rosé de Malbec 2025 bottle lying down, translucent rosé wine and pink surrealist label"],
+"Garrafa oficial Labriano Chardonnay 2026 deitada, vinho branco dourado translúcido e rótulo surrealista verde":["Botella oficial Labriano Chardonnay 2026 acostada, vino blanco dorado translúcido y etiqueta surrealista verde","Official Labriano Chardonnay 2026 bottle lying down, translucent golden white wine and green surrealist label"],
+"Garrafa oficial Labriano Malbec 2023 deitada, garrafa bordalesa escura com rótulo surrealista verde e sol dourado":["Botella oficial Labriano Malbec 2023 acostada, botella bordelesa oscura con etiqueta surrealista verde y sol dorado","Official Labriano Malbec 2023 bottle lying down, dark Bordeaux bottle with a green surrealist label and golden sun"],
+"Escolha a variedade do seu interesse":["Elegí la variedad de tu interés","Choose the variety you're interested in"],
+"Ilustração surrealista no estilo da marca: garrafa monumental sem rótulo no centro de um labirinto azul em espiral, com folhas tropicais e luz dourada":["Ilustración surrealista en el estilo de la marca: botella monumental sin etiqueta en el centro de un laberinto azul en espiral, con hojas tropicales y luz dorada","Surrealist illustration in the brand's style: a monumental unlabelled bottle at the centre of a blue spiral labyrinth, with tropical leaves and golden light"],
+"Por que entrar agora":["Por qué entrar ahora","Why join now"],
+"Contagem regressiva para 19 de fevereiro de 2027":["Cuenta regresiva para el 19 de febrero de 2027","Countdown to 19 February 2027"],
+"Preparar mensagem para entrar na lista de espera pelo Instagram":["Preparar el mensaje para entrar en la lista de espera por Instagram","Prepare the message to join the waitlist on Instagram"]
+};
+var UI={
+pt:{copy:"Copiar mensagem",copied:"Copiado ✓",retry:"Tentar copiar de novo",
+ toastOk:"Mensagem copiada — cole na DM do @labriano_wines 🌀",
+ toastFail:"Não foi possível copiar automaticamente — o texto ficou selecionado: copie manualmente e cole na DM do @labriano_wines.",
+ statusNone:"Nenhuma variedade selecionada — a mensagem vai genérica.",
+ statusSel:"Variedade selecionada: <b>{name}</b> — a mensagem abaixo já cita essa variedade.",
+ statusQuiz:"Variedade selecionada: <b>{name}</b> — recomendação do quiz, preservada aqui.",
+ igOpen:"Abrir o Instagram →",igWant:"Quero o {name} — via Instagram →",
+ resultSuffix:"Manifeste interesse no {name} pela DM da Labriano — a abertura é 19.02.27 e quem está na lista sabe primeiro.",
+ langLabel:"Idioma",
+ marquee:["Cuanto más miras, más cosas aparecen","Mirar de cerca puede llevarte bastante lejos","No busques entenderlo todo","Baco sabe cosas","5 formas de perderse","El laberinto se abre · 19.02.27"],
+ title:"Labriano Wines — El laberinto se abre · 19.02.27",
+ desc:"Vinhos de Mendoza chegando ao Brasil — 5 variedades: Petit Verdot 2023 (94 pontos Descorchados 2027), Cabernet Franc 2025 (93 pontos), Rosé de Malbec 2025, Chardonnay 2026 e Malbec 2023. Pré-lançamento, abertura 19.02.27. Lista de espera pelo Instagram @labriano_wines.",
+ ogDesc:"Vinhos de Mendoza chegando ao Brasil: 5 variedades, Petit Verdot 2023 com 94 pontos e Cabernet Franc 2025 com 93 no Descorchados 2027. Pré-lançamento — lista de espera pelo Instagram.",
+ locale:"pt_BR",htmlLang:"pt-BR"},
+es:{copy:"Copiar mensaje",copied:"Copiado ✓",retry:"Intentar copiar de nuevo",
+ toastOk:"Mensaje copiado — pegalo en el DM de @labriano_wines 🌀",
+ toastFail:"No se pudo copiar automáticamente — el texto quedó seleccionado: copialo manualmente y pegalo en el DM de @labriano_wines.",
+ statusNone:"Ninguna variedad seleccionada — el mensaje va genérico.",
+ statusSel:"Variedad seleccionada: <b>{name}</b> — el mensaje de abajo ya menciona esta variedad.",
+ statusQuiz:"Variedad seleccionada: <b>{name}</b> — recomendación del quiz, guardada aquí.",
+ igOpen:"Abrir Instagram →",igWant:"Quiero el {name} — por Instagram →",
+ resultSuffix:"Manifestá tu interés en el {name} por DM de Labriano — la apertura es el 19.02.27 y quien está en la lista se entera primero.",
+ langLabel:"Idioma",
+ marquee:["Cuanto más miras, más cosas aparecen","Mirar de cerca puede llevarte bastante lejos","No busques entenderlo todo","Baco sabe cosas","5 formas de perderse","El laberinto se abre · 19.02.27"],
+ title:"Labriano Wines — El laberinto se abre · 19.02.27",
+ desc:"Vinos de Mendoza llegando a Brasil — 5 variedades: Petit Verdot 2023 (94 puntos Descorchados 2027), Cabernet Franc 2025 (93 puntos), Rosé de Malbec 2025, Chardonnay 2026 y Malbec 2023. Prelanzamiento, apertura 19.02.27. Lista de espera por Instagram @labriano_wines.",
+ ogDesc:"Vinos de Mendoza llegando a Brasil: 5 variedades, Petit Verdot 2023 con 94 puntos y Cabernet Franc 2025 con 93 en Descorchados 2027. Prelanzamiento — lista de espera por Instagram.",
+ locale:"es_AR",htmlLang:"es"},
+en:{copy:"Copy message",copied:"Copied ✓",retry:"Try copying again",
+ toastOk:"Message copied — paste it into @labriano_wines' DMs 🌀",
+ toastFail:"Automatic copying didn't work — the text is selected: copy it manually and paste it into @labriano_wines' DMs.",
+ statusNone:"No variety selected — the message stays generic.",
+ statusSel:"Selected variety: <b>{name}</b> — the message below already mentions it.",
+ statusQuiz:"Selected variety: <b>{name}</b> — your quiz recommendation, kept here.",
+ igOpen:"Open Instagram →",igWant:"I want the {name} — via Instagram →",
+ resultSuffix:"Show your interest in the {name} via Labriano's DMs — the opening is 19.02.27 and those on the list hear first.",
+ langLabel:"Language",
+ marquee:["The more you look, the more appears","Looking closely can take you very far","Don't try to understand everything","Baco knows things","5 ways to get lost","The labyrinth opens · 19.02.27"],
+ title:"Labriano Wines — The labyrinth opens · 19.02.27",
+ desc:"Wines from Mendoza arriving in Brazil — 5 varieties: Petit Verdot 2023 (94 points, Descorchados 2027), Cabernet Franc 2025 (93 points), Rosé de Malbec 2025, Chardonnay 2026 and Malbec 2023. Pre-launch, opening 19.02.27. Waitlist on Instagram @labriano_wines.",
+ ogDesc:"Wines from Mendoza arriving in Brazil: 5 varieties, Petit Verdot 2023 scoring 94 points and Cabernet Franc 2025 scoring 93 in Descorchados 2027. Pre-launch — waitlist on Instagram.",
+ locale:"en_US",htmlLang:"en"}
+};
+var MSG={
+pt:{generic:"Olá, Labriano! Quero entrar na lista de espera e ser avisado quando a venda abrir. A abertura é 19.02.27, certo?",
+ quiz:"Olá, Labriano! Fiz o quiz na página e minha variedade recomendada foi o {name}. Quero entrar na lista de espera e tenho interesse nele — podem me avisar quando a venda abrir?",
+ want:"Olá, Labriano! Quero entrar na lista de espera e tenho interesse no {name}. Podem me avisar quando a venda abrir?"},
+es:{generic:"¡Hola, Labriano! Quiero entrar en la lista de espera y que me avisen cuando abra la venta. La apertura es el 19.02.27, ¿cierto?",
+ quiz:"¡Hola, Labriano! Hice el quiz en la página y mi variedad recomendada fue el {name}. Quiero entrar en la lista de espera y me interesa — ¿me avisan cuando abra la venta?",
+ want:"¡Hola, Labriano! Quiero entrar en la lista de espera y me interesa el {name}. ¿Me avisan cuando abra la venta?"},
+en:{generic:"Hi, Labriano! I'd like to join the waitlist and be notified when sales open. The opening is on 19.02.27, right?",
+ quiz:"Hi, Labriano! I took the quiz on the page and my recommended variety was the {name}. I'd like to join the waitlist — I'm interested in it. Could you let me know when sales open?",
+ want:"Hi, Labriano! I'd like to join the waitlist and I'm interested in the {name}. Could you let me know when sales open?"}
+};
+var WINE_TEXT={
+petit:{es:"Sos del camino más profundo del laberinto: intensidad, misterio y cero miedo a la oscuridad. Cuando abra la puerta, el Petit Verdot va a estar esperándote ahí adentro.",
+ en:"You belong to the labyrinth's deepest path: intensity, mystery and zero fear of the dark. When the door opens, the Petit Verdot will be waiting for you inside."},
+franc:{es:"Buscás la curva que nadie vio. El Cabernet Franc es tu puerta: elegancia con secreto, para quien descubre antes que todos — y lo cuenta después.",
+ en:"You seek the curve nobody saw. The Cabernet Franc is your door: elegance with a secret, for those who discover first — and tell the story later."},
+malbec:{es:"Vas directo al corazón del laberinto. El Malbec, firma de Mendoza, es tu salida: clásico, profundo e imposible de ignorar.",
+ en:"You head straight for the heart of the labyrinth. The Malbec, Mendoza's signature, is your way out: classic, deep and impossible to ignore."},
+rose:{es:"Tu salida es la luz entre las hojas. El Rosé de Malbec combina con tu forma de perderte: liviandad sin perder el misterio, copa llena y charla larga.",
+ en:"Your way out is the light between the leaves. The Rosé de Malbec matches your way of getting lost: lightness without losing the mystery, a full glass and long conversation."},
+chardonnay:{es:"Elegiste la salida dorada. El Chardonnay La Carrera, del Valle de Uco, es tu portal de luz — un brindis elegante para quien llega primero.",
+ en:"You chose the golden exit. The La Carrera Chardonnay, from the Uco Valley, is your portal of light — an elegant toast for those who arrive first."}
+};
+function ui(key,name){
+  var v=(UI[currentLang]&&UI[currentLang][key])||UI.pt[key]||"";
+  return name?v.replace("{name}",name):v;
+}
+function wineText(key){
+  if(currentLang!=="pt"&&WINE_TEXT[key]&&WINE_TEXT[key][currentLang])return WINE_TEXT[key][currentLang];
+  return wines[key].text;
+}
+// coleta os fragmentos originais uma única vez (antes de traduzir)
+var i18nNodes=[],i18nAttrs=[];
+(function collect(){
+  var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
+    acceptNode:function(n){
+      var p=n.parentElement;
+      if(!p||p.closest("script,style,#marquee,#langSwitch"))return NodeFilter.FILTER_REJECT;
+      return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
+    }});
+  var n;
+  while((n=walker.nextNode())){
+    var key=n.nodeValue.replace(/\s+/g," ").trim();
+    if(TR[key])i18nNodes.push({node:n,orig:n.nodeValue,key:key});
+  }
+  document.querySelectorAll("[alt],[aria-label]").forEach(function(el){
+    ["alt","aria-label"].forEach(function(attr){
+      var v=el.getAttribute(attr);
+      if(v&&ATTR_TR[v])i18nAttrs.push({el:el,attr:attr,orig:v});
+    });
+  });
 })();
+function setMeta(sel,val){var m=document.querySelector(sel);if(m)m.setAttribute("content",val)}
+function applyLanguage(lang){
+  currentLang=(lang==="es"||lang==="en")?lang:"pt";
+  var idx=currentLang==="es"?0:1;
+  i18nNodes.forEach(function(it){
+    if(!it.node.isConnected)return;
+    if(currentLang==="pt"){it.node.nodeValue=it.orig;return}
+    var lead=/^\s/.test(it.orig)?" ":"",tail=/\s$/.test(it.orig)?" ":"";
+    it.node.nodeValue=lead+TR[it.key][idx]+tail;
+  });
+  i18nAttrs.forEach(function(it){
+    it.el.setAttribute(it.attr,currentLang==="pt"?it.orig:ATTR_TR[it.orig][idx]);
+  });
+  document.documentElement.lang=ui("htmlLang");
+  document.title=ui("title");
+  setMeta('meta[name="description"]',ui("desc"));
+  setMeta('meta[property="og:locale"]',ui("locale"));
+  setMeta('meta[property="og:title"]',ui("title"));
+  setMeta('meta[property="og:description"]',ui("ogDesc"));
+  setMeta('meta[name="twitter:title"]',ui("title"));
+  setMeta('meta[name="twitter:description"]',ui("desc"));
+  // marquee no idioma
+  var phrases=ui("marquee");
+  var mhtml=phrases.map(function(p){return "<span>"+p+" <i>🌀</i></span>"}).join("");
+  document.getElementById("marquee").innerHTML=mhtml+mhtml;
+  // seletor: cursor desliza, estado acessível acompanha
+  var sw=document.getElementById("langSwitch");
+  if(sw){
+    sw.setAttribute("data-active",currentLang);
+    sw.setAttribute("aria-label",ui("langLabel"));
+    sw.querySelectorAll(".lang-btn").forEach(function(b){
+      var on=b.getAttribute("data-lang")===currentLang;
+      b.classList.toggle("is-active",on);
+      b.setAttribute("aria-pressed",on?"true":"false");
+    });
+  }
+  // textos dinâmicos já em cena (painel, quiz, botões de copiar)
+  if(window.__labrianoReady){
+    if(typeof selectInterest==="function")selectInterest(selectedInterest,false,interestFromQuiz);
+    var copyB=document.getElementById("copyBtn"),intB=document.getElementById("interestCopy");
+    if(copyB)copyB.textContent=ui("copy");
+    if(intB)intB.textContent=ui("copy");
+    var result=document.getElementById("result");
+    if(result&&result.classList.contains("active")&&typeof chosen!=="undefined"&&wines[chosen]){
+      document.getElementById("resultText").textContent=wineText(chosen)+" "+ui("resultSuffix",wines[chosen].name);
+      document.getElementById("resultMsg").textContent=buildInterestMessage(wines[chosen].name,true);
+      document.getElementById("resultIg").textContent=ui("igWant",wines[chosen].name);
+    }
+  }
+}
+document.querySelectorAll(".lang-btn").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var lang=btn.getAttribute("data-lang");
+    if(lang===currentLang)return;
+    applyLanguage(lang);
+    try{localStorage.setItem("labriano-lang",lang)}catch(e){}
+    if(typeof track==="function")track("language_change",{language:lang});
+  });
+});
+applyLanguage(currentLang);
 // reveal
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
@@ -1201,7 +1610,7 @@ var LABRIANO_CONVERSION={
 // Um único listener delegado => um cta_click por interação, sem duplicar.
 window.dataLayer=window.dataLayer||[];
 function track(event,params){
-  var payload={event:event,channel:LABRIANO_CONVERSION.waitlistMode};
+  var payload={event:event,channel:LABRIANO_CONVERSION.waitlistMode,language:currentLang};
   if(params)for(var k in params)payload[k]=params[k];
   window.dataLayer.push(payload);
 }
@@ -1216,9 +1625,9 @@ document.addEventListener("click",function(e){
   if(el)trackCta(el.getAttribute("data-ga-cta"));
 });
 function buildInterestMessage(wineName,fromQuiz){
-  if(!wineName)return "Olá, Labriano! Quero entrar na lista de espera e ser avisado quando a venda abrir. A abertura é "+LABRIANO_CONVERSION.opening+", certo?";
-  if(fromQuiz)return "Olá, Labriano! Fiz o quiz na página e minha variedade recomendada foi o "+wineName+". Quero entrar na lista de espera e tenho interesse nele — podem me avisar quando a venda abrir?";
-  return "Olá, Labriano! Quero entrar na lista de espera e tenho interesse no "+wineName+". Podem me avisar quando a venda abrir?";
+  var m=MSG[currentLang]||MSG.pt;
+  if(!wineName)return m.generic;
+  return (fromQuiz?m.quiz:m.want).replace("{name}",wineName);
 }
 var toastEl=document.getElementById("toast"),toastTimer=0;
 function showToast(text){
@@ -1232,11 +1641,11 @@ function copyMessage(msg,btn,msgEl,context,wineSlug){
   function settle(ok){
     track("message_copy",{context:context||"",wine:wineSlug||"",result:ok?"success":"failure"});
     if(ok){
-      showToast("Mensagem copiada — cole na DM do "+LABRIANO_CONVERSION.instagramHandle+" 🌀");
-      if(btn){btn.textContent="Copiado ✓";setTimeout(function(){btn.textContent=label},2200);}
+      showToast(ui("toastOk"));
+      if(btn){btn.textContent=ui("copied");setTimeout(function(){btn.textContent=ui("copy")},2200);}
     }else{
-      showToast("Não foi possível copiar automaticamente — o texto ficou selecionado: copie manualmente e cole na DM do "+LABRIANO_CONVERSION.instagramHandle+".");
-      if(btn){btn.textContent="Tentar copiar de novo";setTimeout(function(){btn.textContent=label},3200);}
+      showToast(ui("toastFail"));
+      if(btn){btn.textContent=ui("retry");setTimeout(function(){btn.textContent=ui("copy")},3200);}
       if(msgEl&&window.getSelection){
         var range=document.createRange();range.selectNodeContents(msgEl);
         var sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
@@ -1297,11 +1706,11 @@ document.querySelectorAll(".opt").forEach(function(btn){
       steps.forEach(function(s){s.classList.remove("active")});
       bars.forEach(function(b){b.classList.add("on")});
       document.getElementById("resultName").textContent=w.name;
-      document.getElementById("resultText").textContent=w.text+" Manifeste interesse no "+w.name+" pela DM da Labriano — a abertura é 19.02.27 e quem está na lista sabe primeiro.";
+      document.getElementById("resultText").textContent=wineText(chosen)+" "+ui("resultSuffix",w.name);
       document.getElementById("resultOrb").style.setProperty("--c",w.c);
       document.getElementById("resultMsg").textContent=buildInterestMessage(w.name,true);
       var ig=document.getElementById("resultIg");
-      ig.textContent="Quero o "+w.name+" — via Instagram →";
+      ig.textContent=ui("igWant",w.name);
       ig.setAttribute("data-ga-cta","quiz:instagram:"+w.slug);
       document.getElementById("copyBtn").setAttribute("data-ga-cta","quiz:copiar-mensagem:"+w.slug);
       document.getElementById("resultPanel").setAttribute("data-ga-cta","quiz:painel-interesse:"+w.slug);
@@ -1340,10 +1749,10 @@ function selectInterest(key,scroll,fromQuiz){
   document.getElementById("interestMsg").textContent=
     buildInterestMessage(w?w.name:null,interestFromQuiz);
   document.getElementById("interestStatus").innerHTML=w
-    ?("Variedade selecionada: <b>"+w.name+"</b>"+(interestFromQuiz?" — recomendação do quiz, preservada aqui.":" — a mensagem abaixo já cita essa variedade."))
-    :"Nenhuma variedade selecionada — a mensagem vai genérica.";
+    ?ui(interestFromQuiz?"statusQuiz":"statusSel",w.name)
+    :ui("statusNone");
   var ig=document.getElementById("interestIg");
-  ig.textContent=w?("Quero o "+w.name+" — via Instagram →"):"Abrir o Instagram →";
+  ig.textContent=w?ui("igWant",w.name):ui("igOpen");
   ig.setAttribute("data-ga-cta","interesse:instagram"+(w?":"+w.slug:""));
   document.getElementById("interestCopy").setAttribute("data-ga-cta","interesse:copiar-mensagem"+(w?":"+w.slug:""));
   if(scroll){
@@ -1376,6 +1785,7 @@ document.getElementById("interestCopy").addEventListener("click",function(){
     var el=document.getElementById(id);if(el)io2.observe(el);
   });
 })();
+window.__labrianoReady=true;
 </script>
 </body>
 </html>
