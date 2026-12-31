@@ -399,6 +399,55 @@ footer .big{will-change:transform}
   .bottle-seal{width:44px}
   .cham-wrap{width:134%;top:55%}
 }
+/* ===== conversão: Instagram é o canal oficial da lista de espera =====
+   Sem formulário, sem cadastro paralelo: a página prepara a mensagem,
+   o visitante copia e cola na DM do @labriano_wines, onde a marca
+   confirma a entrada na lista. */
+.cta-note{margin-top:14px;font-size:13.5px;color:var(--muted);max-width:520px;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+.cta-note b{color:var(--gold2)}
+.bottles-invite{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+.bottles-invite p{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.6vw,26px);color:var(--ivory)}
+.bottles-invite a{color:var(--gold2);font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:12px;
+  text-decoration:underline;text-underline-offset:5px;padding:10px 2px}
+.wine-cta{margin-top:18px;position:relative;width:100%;padding:13px 14px;border-radius:999px;
+  background:rgba(201,162,75,.08);border:1px solid var(--line);color:var(--ivory);
+  font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:11px;line-height:1.35;
+  transition:border-color .25s,background .25s,color .25s}
+.wine-cta:hover{border-color:var(--c);background:rgba(201,162,75,.16);color:#fff}
+.interest{margin-top:54px;border:1px solid var(--line);border-radius:24px;padding:clamp(26px,4.5vw,52px);
+  background:radial-gradient(640px 380px at 100% 0%,rgba(27,79,163,.38),transparent 62%),
+    radial-gradient(520px 340px at 0% 100%,rgba(14,90,74,.4),transparent 62%),rgba(3,16,13,.94);
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,56px);align-items:center}
+.interest h3{font-family:var(--display);font-size:clamp(26px,3.6vw,40px);line-height:1.16;margin:14px 0 14px}
+.interest h3 em{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--gold2)}
+.interest .how{color:var(--muted);font-size:15.5px;max-width:480px}
+.interest .how b{color:var(--ivory)}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.chip{padding:10px 16px;border-radius:999px;border:1px solid rgba(244,236,217,.32);
+  background:rgba(255,255,255,.03);color:var(--ivory);font-weight:700;font-size:13px;min-height:44px;
+  transition:border-color .2s,background .2s,color .2s}
+.chip:hover{border-color:var(--gold2)}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--gold2),var(--gold) 60%,var(--bronze));
+  border-color:var(--gold);color:#1a1206}
+.dm-label{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:800;color:var(--gold2);margin-bottom:10px}
+.dm-msg{border:1px dashed rgba(201,162,75,.55);border-radius:16px;padding:20px 22px;
+  background:rgba(2,8,6,.55);font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.45;color:#fff}
+.dm-steps{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 20px;color:var(--muted);font-size:13px;font-weight:600}
+.dm-steps b{color:var(--gold2)}
+.interest-actions,.result .row{display:flex;flex-wrap:wrap;gap:12px}
+.interest .fineprint{margin-top:16px;font-size:12.5px;color:var(--muted)}
+@media(max-width:860px){.interest{grid-template-columns:1fr}}
+@media(max-width:560px){
+  .interest-actions .btn,.result .row .btn{flex:1 1 100%}
+  .dm-msg{font-size:18.5px}
+}
+.result .dm-box{margin:4px 0 22px;max-width:560px}
+.invite-row{margin-top:52px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 34px;
+  border-top:1px solid var(--line);padding-top:36px}
+.invite-row p{font-family:var(--serif);font-style:italic;font-size:clamp(21px,2.8vw,28px);line-height:1.3;max-width:560px}
+.invite-row p small{display:block;font-family:var(--sans);font-style:normal;font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.55}
+.sticky-cta{transition:opacity .35s,transform .35s}
+.sticky-cta.hidden{opacity:0;pointer-events:none;transform:translateY(12px)}
 @media(prefers-reduced-motion:reduce){
   #scrollStage,.hero-shapes,.flow-ribbon,.closing-spiral,.closing-rings{opacity:.35}
   .manifesto img,.portals,.quiz-side img{transform:none}
@@ -407,6 +456,24 @@ footer .big{will-change:transform}
 </style>
 </head>
 <body>
+<!--
+  CONVERSÃO — CANAL OFICIAL: INSTAGRAM (@labriano_wines)
+  A lista de espera da Labriano vive no Instagram. Esta página NÃO coleta
+  dados, NÃO tem formulário próprio e NÃO simula inscrição: ela prepara a
+  mensagem de interesse (genérica ou por variedade) para o visitante copiar
+  e colar na DM, onde a marca confirma a entrada na lista.
+
+  MENSURAÇÃO (andaime): todo CTA/interação carrega data-ga-cta no formato
+  "secao:acao[:vinho]" (ex.: quiz:instagram:petit-verdot). O script no fim
+  da página empilha esses cliques em window.dataLayer — nada é enviado
+  enquanto não houver GTM/GA4 instalado com ID real. Ao instalar, mapear o
+  evento "cta_click" (e "quiz_result") para a conversão de clique p/ Instagram.
+
+  FUTURA LISTA PRÓPRIA (evolução independente, só com aprovação do cliente):
+  o ponto de integração é o painel #interesse + o objeto LABRIANO_CONVERSION
+  no script (waitlistMode: "instagram-dm"). Trocar o destino ali — e nos CTAs
+  marcados com data-ga-cta — sem mexer no restante da experiência.
+-->
 
 <div id="rail" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15.9"/><circle class="fg" id="railFg" cx="18" cy="18" r="15.9" pathLength="100"/></svg></div>
 
@@ -446,7 +513,7 @@ footer .big{will-change:transform}
 <header>
   <a class="logo" href="#topo">LABRIANO<small>WINES · MENDOZA — SÃO PAULO</small></a>
   <nav>
-    <a href="#colecao">Os 5 vinhos</a><a href="#quiz">Sua saída</a><a href="#caminho">O caminho</a><a href="#abertura">19.02.27</a>
+    <a href="#colecao" data-ga-cta="nav:colecao">Os 5 vinhos</a><a href="#quiz" data-ga-cta="nav:quiz">Sua saída</a><a href="#caminho" data-ga-cta="nav:caminho">O caminho</a><a href="#abertura" data-ga-cta="nav:abertura">19.02.27</a>
   </nav>
 </header>
 
@@ -478,9 +545,10 @@ footer .big{will-change:transform}
     <p class="hero-quote">“El objetivo no es llegar al destino; es descubrir lo que hay <b>mientras te perdés</b>.”</p>
     <p class="hero-sub"><strong>Vinhos de Mendoza chegando ao Brasil</strong> — 5 variedades: Petit Verdot 2023, Cabernet Franc 2025, Rosé de Malbec 2025, Chardonnay 2026 e Malbec 2023. <strong>Pré-lançamento, abertura 19.02.27.</strong> Ainda não estão à venda: quem entra na lista de espera, brinda primeiro.</p>
     <div class="hero-ctas">
-      <a class="btn btn-gold" href="https://www.instagram.com/labriano_wines/" target="_blank" rel="noopener">Entrar na lista de espera no Instagram →</a>
-      <a class="btn btn-ghost" href="#quiz">Descobrir minha variedade</a>
+      <a class="btn btn-gold" href="https://www.instagram.com/labriano_wines/" target="_blank" rel="noopener" data-ga-cta="hero:instagram">Entrar na lista pelo Instagram →</a>
+      <a class="btn btn-ghost" href="#quiz" data-ga-cta="hero:quiz">Descobrir minha variedade</a>
     </div>
+    <p class="cta-note">A lista de espera vive no <b>@labriano_wines</b> — é pela DM que a sua entrada é confirmada. <a href="#interesse" data-ga-cta="hero:mensagem-pronta" style="color:var(--gold2);font-weight:800;text-decoration:underline;text-underline-offset:4px">Prepare sua mensagem em 10 segundos ↓</a></p>
     <div class="hero-meta">
       <div><b>19.02.27</b>Abertura anunciada</div>
       <div><b>5 vinhos</b>Tintos, rosé e branco</div>
@@ -495,7 +563,7 @@ footer .big{will-change:transform}
     <div><span>O que é</span><p><b>Vinhos Labriano.</b> Cinco variedades na estreia: Petit Verdot 2023, Cabernet Franc 2025, Rosé de Malbec 2025, Chardonnay 2026 e Malbec 2023 — com 94 e 93 pontos no Descorchados 2027.</p></div>
     <div><span>De onde vem</span><p><b>Mendoza, Argentina</b> — com o Chardonnay La Carrera, do Valle de Uco — a caminho de <b>São Paulo, Brasil</b>.</p></div>
     <div><span>Quando chega</span><p><b>Pré-lançamento.</b> A abertura está anunciada para <b>19.02.27</b>. Por enquanto, os vinhos ainda não estão à venda.</p></div>
-    <div><span>Como garantir</span><p>Entre na <b>lista de espera</b> pelo Instagram <a href="https://www.instagram.com/labriano_wines/" target="_blank" rel="noopener">@labriano_wines</a> e seja avisado primeiro quando a venda abrir.</p></div>
+    <div><span>Como garantir</span><p>A <b>lista de espera</b> é no Instagram: chame o <a href="https://www.instagram.com/labriano_wines/" target="_blank" rel="noopener" data-ga-cta="resumo:instagram">@labriano_wines</a> na DM e seja avisado primeiro quando a venda abrir. <a href="#interesse" data-ga-cta="resumo:mensagem-pronta">Mensagem pronta ↓</a></p></div>
   </div>
 </section>
 
@@ -630,6 +698,10 @@ footer .big{will-change:transform}
       </div>
     </div>
     <p class="caption">Garrafas e selos recortados da imagem oficial da Labriano: Petit Verdot 2023 e Cabernet Franc 2025 pontuados no Descorchados 2027.</p>
+    <div class="bottles-invite reveal">
+      <p>Alguma garrafa chamou você pelo nome?</p>
+      <a href="#interesse" data-ga-cta="garrafas:mensagem-pronta">Manifestar interesse na minha variedade ↓</a>
+    </div>
 
     <div class="grid5">
       <article class="wine reveal" style="--c:#5b2a9d">
@@ -637,31 +709,64 @@ footer .big{will-change:transform}
         <p class="kind">Vinho tinto · Safra 2023</p><h3>PETIT<br>VERDOT</h3><p class="path">o caminho mais fundo</p>
         <p>Para quem não tem medo do escuro do labirinto. A porta de quem coleciona intensidade e entra sem pedir licença.</p>
         <span class="tag">94 pontos · Descorchados 2027</span>
+        <button class="wine-cta" type="button" data-interest="petit" data-ga-cta="colecao:interesse:petit-verdot">Tenho interesse no Petit Verdot →</button>
       </article>
       <article class="wine reveal" style="--c:#a31621">
         <span class="num">Nº 02</span><div class="orb"></div>
         <p class="kind">Vinho tinto · Safra 2025</p><h3>CABERNET<br>FRANC</h3><p class="path">a curva inesperada</p>
         <p>Para quem já conhece os clássicos e procura a virada que ninguém viu. Elegância com um segredo guardado.</p>
         <span class="tag">93 pontos · Descorchados 2027</span>
+        <button class="wine-cta" type="button" data-interest="franc" data-ga-cta="colecao:interesse:cabernet-franc">Tenho interesse no Cabernet Franc →</button>
       </article>
       <article class="wine reveal" style="--c:#e88ca0">
         <span class="num">Nº 03</span><div class="orb"></div>
         <p class="kind">Vinho rosé · Safra 2025</p><h3>ROSÉ DE<br>MALBEC</h3><p class="path">a luz entre as folhas</p>
         <p>Para os dias em que o labirinto pede leveza sem perder o mistério. A porta que brilha no meio da mata.</p>
         <span class="tag">Mendoza · Argentina</span>
+        <button class="wine-cta" type="button" data-interest="rose" data-ga-cta="colecao:interesse:rose-de-malbec">Tenho interesse no Rosé de Malbec →</button>
       </article>
       <article class="wine reveal" style="--c:#e8c877">
         <span class="num">Nº 04</span><div class="orb"></div>
         <p class="kind">Vinho branco · Safra 2026</p><h3>CHARDONNAY</h3><p class="path">a saída dourada</p>
         <p>Chardonnay <strong>La Carrera</strong>, do Valle de Uco — o portal de luz no fim da espiral, para quem brinda olhando o horizonte.</p>
         <span class="tag">La Carrera · Valle de Uco</span>
+        <button class="wine-cta" type="button" data-interest="chardonnay" data-ga-cta="colecao:interesse:chardonnay">Tenho interesse no Chardonnay →</button>
       </article>
       <article class="wine reveal" style="--c:#7a1f3d">
         <span class="num">Nº 05</span><div class="orb"></div>
         <p class="kind">Vinho tinto · Safra 2023</p><h3>MALBEC</h3><p class="path">o coração do labirinto</p>
         <p>A uva-assinatura de Mendoza no centro da espiral. Se você só puder escolher uma porta, é por aqui que a história começa.</p>
         <span class="tag">Mendoza · Argentina</span>
+        <button class="wine-cta" type="button" data-interest="malbec" data-ga-cta="colecao:interesse:malbec">Tenho interesse no Malbec →</button>
       </article>
+    </div>
+
+    <!-- PONTO DE INTEGRAÇÃO da conversão (ver comentário no início do body):
+         hoje prepara a mensagem p/ DM do Instagram; uma futura lista própria,
+         se aprovada pelo cliente, entra aqui. -->
+    <div class="interest reveal" id="interesse">
+      <div>
+        <p class="eyebrow">Lista de espera · canal oficial</p>
+        <h3>Sua mensagem,<br><em>pronta para a DM</em></h3>
+        <p class="how">A inscrição na lista acontece no <b>Instagram da Labriano</b>. Escolha a variedade que chamou você (ou deixe em aberto), copie a mensagem e cole na DM do <b>@labriano_wines</b>.</p>
+        <div class="chips" role="group" aria-label="Escolha a variedade do seu interesse">
+          <button class="chip" type="button" data-interest="petit" aria-pressed="false" data-ga-cta="interesse:escolher:petit-verdot">Petit Verdot 2023</button>
+          <button class="chip" type="button" data-interest="franc" aria-pressed="false" data-ga-cta="interesse:escolher:cabernet-franc">Cabernet Franc 2025</button>
+          <button class="chip" type="button" data-interest="rose" aria-pressed="false" data-ga-cta="interesse:escolher:rose-de-malbec">Rosé de Malbec 2025</button>
+          <button class="chip" type="button" data-interest="chardonnay" aria-pressed="false" data-ga-cta="interesse:escolher:chardonnay">Chardonnay 2026</button>
+          <button class="chip" type="button" data-interest="malbec" aria-pressed="false" data-ga-cta="interesse:escolher:malbec">Malbec 2023</button>
+        </div>
+      </div>
+      <div>
+        <p class="dm-label">Mensagem para a DM</p>
+        <p class="dm-msg" id="interestMsg">Olá, Labriano! Quero entrar na lista de espera e ser avisado quando a venda abrir. A abertura é 19.02.27, certo?</p>
+        <p class="dm-steps"><span><b>1.</b> Copie a mensagem</span><span><b>2.</b> Abra o Instagram</span><span><b>3.</b> Cole na DM do @labriano_wines</span></p>
+        <div class="interest-actions">
+          <button class="btn btn-ghost" id="interestCopy" type="button" data-ga-cta="interesse:copiar-mensagem">Copiar mensagem</button>
+          <a class="btn btn-gold" id="interestIg" href="https://www.instagram.com/labriano_wines/" target="_blank" rel="noopener" data-ga-cta="interesse:instagram">Abrir o Instagram →</a>
+        </div>
+        <p class="fineprint">É na conversa com a marca que a sua entrada na lista é confirmada — esta página só deixa a mensagem pronta.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -671,7 +776,7 @@ footer .big{will-change:transform}
   <div class="wrap">
     <p class="eyebrow reveal">Monte o seu caminho</p>
     <h2 class="reveal">Encontre sua saída<br><em>do labirinto</em></h2>
-    <p class="lead reveal">Três perguntas. Nenhuma resposta errada — só a variedade que combina com o seu jeito de se perder. No fim, você entra na lista dos primeiros.</p>
+    <p class="lead reveal">Três perguntas. Nenhuma resposta errada — só a variedade que combina com o seu jeito de se perder. No fim, deixamos pronta a mensagem para você manifestar interesse nela, direto na DM da Labriano.</p>
 
     <div class="quiz reveal">
       <div class="quiz-side">
@@ -684,30 +789,30 @@ footer .big{will-change:transform}
         <div class="q-step active" data-step="0">
           <h3>1. Como você entra numa noite que promete?</h3>
           <div class="opts">
-            <button class="opt" data-v="malbec">Pelo centro, sem rodeio<small>Quero o clássico bem feito, na mesa certa</small></button>
-            <button class="opt" data-v="petit">Pela porta mais escura<small>Intensidade primeiro, perguntas depois</small></button>
-            <button class="opt" data-v="rose">Pela luz da tarde<small>Leveza, conversa boa e taça sempre cheia</small></button>
-            <button class="opt" data-v="chardonnay">Pelo caminho dourado<small>Brinde elegante, olhar no horizonte</small></button>
+            <button class="opt" data-v="malbec" data-ga-cta="quiz:pergunta-1:malbec">Pelo centro, sem rodeio<small>Quero o clássico bem feito, na mesa certa</small></button>
+            <button class="opt" data-v="petit" data-ga-cta="quiz:pergunta-1:petit-verdot">Pela porta mais escura<small>Intensidade primeiro, perguntas depois</small></button>
+            <button class="opt" data-v="rose" data-ga-cta="quiz:pergunta-1:rose-de-malbec">Pela luz da tarde<small>Leveza, conversa boa e taça sempre cheia</small></button>
+            <button class="opt" data-v="chardonnay" data-ga-cta="quiz:pergunta-1:chardonnay">Pelo caminho dourado<small>Brinde elegante, olhar no horizonte</small></button>
           </div>
         </div>
 
         <div class="q-step" data-step="1">
           <h3>2. O que você procura num vinho que ninguém conhece ainda?</h3>
           <div class="opts">
-            <button class="opt" data-v="franc">A curva que ninguém viu<small>Descobrir antes de todo mundo</small></button>
-            <button class="opt" data-v="petit">Profundidade de verdade<small>Um vinho que encara você de volta</small></button>
-            <button class="opt" data-v="malbec">A assinatura da origem<small>Mendoza falando alto e claro</small></button>
-            <button class="opt" data-v="rose">Um segredo refrescante<small>Para compartilhar sem cerimônia</small></button>
+            <button class="opt" data-v="franc" data-ga-cta="quiz:pergunta-2:cabernet-franc">A curva que ninguém viu<small>Descobrir antes de todo mundo</small></button>
+            <button class="opt" data-v="petit" data-ga-cta="quiz:pergunta-2:petit-verdot">Profundidade de verdade<small>Um vinho que encara você de volta</small></button>
+            <button class="opt" data-v="malbec" data-ga-cta="quiz:pergunta-2:malbec">A assinatura da origem<small>Mendoza falando alto e claro</small></button>
+            <button class="opt" data-v="rose" data-ga-cta="quiz:pergunta-2:rose-de-malbec">Um segredo refrescante<small>Para compartilhar sem cerimônia</small></button>
           </div>
         </div>
 
         <div class="q-step" data-step="2">
           <h3>3. Quando o labirinto abrir, você quer estar…</h3>
           <div class="opts">
-            <button class="opt" data-v="chardonnay">Na primeira fileira, taça na mão<small>Presença confirmada desde já</small></button>
-            <button class="opt" data-v="franc">Contando a história pros amigos<small>“Eu conheci antes de lançar”</small></button>
-            <button class="opt" data-v="malbec">Com a garrafa guardada pra ocasião certa<small>Colecionar o começo de uma marca</small></button>
-            <button class="opt" data-v="petit">Perdido lá dentro, de propósito<small>Sem pressa nenhuma de sair</small></button>
+            <button class="opt" data-v="chardonnay" data-ga-cta="quiz:pergunta-3:chardonnay">Na primeira fileira, taça na mão<small>Presença confirmada desde já</small></button>
+            <button class="opt" data-v="franc" data-ga-cta="quiz:pergunta-3:cabernet-franc">Contando a história pros amigos<small>“Eu conheci antes de lançar”</small></button>
+            <button class="opt" data-v="malbec" data-ga-cta="quiz:pergunta-3:malbec">Com a garrafa guardada pra ocasião certa<small>Colecionar o começo de uma marca</small></button>
+            <button class="opt" data-v="petit" data-ga-cta="quiz:pergunta-3:petit-verdot">Perdido lá dentro, de propósito<small>Sem pressa nenhuma de sair</small></button>
           </div>
         </div>
 
@@ -716,11 +821,17 @@ footer .big{will-change:transform}
           <p class="eyebrow">Sua saída do labirinto</p>
           <h3 id="resultName">Malbec</h3>
           <p id="resultText"></p>
-          <div class="row">
-            <a class="btn btn-gold" href="https://www.instagram.com/labriano_wines/" target="_blank" rel="noopener">Entrar na lista de espera no Instagram →</a>
-            <button class="btn btn-ghost" id="copyBtn" type="button">Copiar mensagem p/ DM</button>
+          <div class="dm-box">
+            <p class="dm-label">Mensagem pronta para a DM</p>
+            <p class="dm-msg" id="resultMsg"></p>
+            <p class="dm-steps"><span><b>1.</b> Copie a mensagem</span><span><b>2.</b> Abra o Instagram</span><span><b>3.</b> Cole na DM do @labriano_wines</span></p>
           </div>
-          <button class="linklike" id="restart" type="button">Percorrer de novo</button>
+          <div class="row">
+            <button class="btn btn-ghost" id="copyBtn" type="button" data-ga-cta="quiz:copiar-mensagem">Copiar mensagem</button>
+            <a class="btn btn-gold" id="resultIg" href="https://www.instagram.com/labriano_wines/" target="_blank" rel="noopener" data-ga-cta="quiz:instagram">Manifestar interesse no Instagram →</a>
+          </div>
+          <p class="fineprint" style="margin-top:16px;font-size:12.5px;color:var(--muted)">A lista de espera vive no Instagram: é na DM que a Labriano confirma a sua entrada.</p>
+          <button class="linklike" id="restart" type="button" data-ga-cta="quiz:refazer">Percorrer de novo</button>
         </div>
       </div>
     </div>
@@ -740,6 +851,10 @@ footer .big{will-change:transform}
       <div class="step reveal"><span class="n">Passo três</span><h3>RUMO AO BRASIL</h3><p>“Labriano pronto para embarcar rumo ao Brasil. Ansiosos e felizes por ver um sonho se tornando realidade.” 🇦🇷 → 🇧🇷</p></div>
       <div class="step reveal"><span class="n">Passo quatro</span><h3>SÃO PAULO · 19.02.27</h3><p><em>El laberinto se abre.</em> A data está na bio da marca. Quem estiver dentro antes, atravessa primeiro.</p></div>
     </div>
+    <div class="invite-row reveal">
+      <p>A travessia se acompanha de dentro.<small>Segue o @labriano_wines e chama na DM para entrar na lista — é lá que cada passo do caminho é anunciado primeiro.</small></p>
+      <a class="btn btn-gold" href="https://www.instagram.com/labriano_wines/" target="_blank" rel="noopener" data-ga-cta="caminho:instagram">Acompanhar no Instagram →</a>
+    </div>
   </div>
 </section>
 
@@ -754,9 +869,9 @@ footer .big{will-change:transform}
         <li class="reveal"><span><b>Pré-lançamento de verdade:</b> sem loja, sem preço publicado, sem prateleira. Só quem acompanha de perto fica sabendo primeiro.</span></li>
         <li class="reveal"><span><b>Uma marca nascendo:</b> entrar agora é fazer parte da primeira página da história — não da centésima.</span></li>
         <li class="reveal"><span><b>Arte antes do rótulo:</b> o universo surrealista do @labriano_wines já é colecionável no feed. Imagine na sua adega.</span></li>
-        <li class="reveal"><span><b>Um único canal:</b> o Instagram da marca. Seguir e chamar na DM é, hoje, a única porta de entrada.</span></li>
+        <li class="reveal"><span><b>Um único canal:</b> o Instagram da marca. Seguir e chamar na DM é, hoje, a única porta de entrada — e a mensagem já vai pronta daqui.</span></li>
       </ul>
-      <div class="reveal"><a class="btn btn-gold" href="https://www.instagram.com/labriano_wines/" target="_blank" rel="noopener">Entrar na lista de espera no Instagram →</a></div>
+      <div class="reveal"><a class="btn btn-gold" href="#interesse" data-ga-cta="desejo:mensagem-pronta">Quero estar entre os primeiros →</a></div>
       </div>
     </div>
   </div>
@@ -781,8 +896,8 @@ footer .big{will-change:transform}
       <div><b id="cm">—</b><span>Minutos</span></div>
       <div><b id="cs">—</b><span>Segundos</span></div>
     </div>
-    <p class="count-note reveal">Até lá, o caminho é um só: <em>entrar no labirinto pelo Instagram</em> e esperar a porta abrir por dentro.</p>
-    <a class="btn btn-gold reveal" href="https://www.instagram.com/labriano_wines/" target="_blank" rel="noopener" style="font-size:14px;padding:19px 42px">Entrar na lista de espera no Instagram →</a>
+    <p class="count-note reveal">Até lá, o caminho é um só: <em>entrar na lista pelo Instagram</em> e esperar a porta abrir por dentro.</p>
+    <a class="btn btn-gold reveal" href="#interesse" data-ga-cta="abertura:mensagem-pronta" style="font-size:14px;padding:19px 42px">Entrar na lista antes da abertura →</a>
   </div>
 </section>
 
@@ -792,10 +907,11 @@ footer .big{will-change:transform}
     <p class="eyebrow reveal" style="justify-content:center">Antes de atravessar</p>
     <h2 class="reveal" style="text-align:center">Perguntas de quem<br><em>já está na porta</em></h2>
     <div class="faq">
-      <details class="reveal"><summary>Já dá para comprar Labriano?</summary><p>Ainda não. A marca está em pré-lançamento, com abertura anunciada para 19.02.27 (Mendoza · São Paulo). Hoje, o caminho é seguir o @labriano_wines e chamar na DM para entrar na lista dos primeiros a saber.</p></details>
-      <details class="reveal"><summary>Quais são as variedades?</summary><p>Cinco: Petit Verdot 2023 (94 pontos no Descorchados 2027), Cabernet Franc 2025 (93 pontos), Rosé de Malbec 2025, Chardonnay 2026 — citado pela marca como Chardonnay La Carrera, do Valle de Uco — e Malbec 2023.</p></details>
-      <details class="reveal"><summary>Quanto vai custar?</summary><p>Preço ainda não foi divulgado pela marca — e a gente não inventa. Quem estiver no labirinto (Instagram/DM) recebe a informação em primeira mão quando ela existir.</p></details>
-      <details class="reveal"><summary>Onde a Labriano vai estar?</summary><p>A bio da marca anuncia “Mendoza · São Paulo”. Endereço de loja e canais de venda ainda não foram publicados; o canal oficial confirmado é o Instagram @labriano_wines.</p></details>
+      <details class="reveal"><summary data-ga-cta="faq:lista-de-espera">Como entro na lista de espera?</summary><p>Pelo Instagram, o canal oficial da Labriano: <a href="#interesse" data-ga-cta="faq:mensagem-pronta" style="color:var(--gold2);font-weight:800;text-decoration:underline;text-underline-offset:4px">prepare sua mensagem aqui</a>, copie e cole na DM do @labriano_wines. Se já sabe a variedade que quer, diga na mensagem — a marca confirma a sua entrada na lista por lá.</p></details>
+      <details class="reveal"><summary data-ga-cta="faq:comprar">Já dá para comprar Labriano?</summary><p>Ainda não. A marca está em pré-lançamento, com abertura anunciada para 19.02.27 (Mendoza · São Paulo). Hoje, o caminho é seguir o @labriano_wines e chamar na DM para entrar na lista dos primeiros a saber.</p></details>
+      <details class="reveal"><summary data-ga-cta="faq:variedades">Quais são as variedades?</summary><p>Cinco: Petit Verdot 2023 (94 pontos no Descorchados 2027), Cabernet Franc 2025 (93 pontos), Rosé de Malbec 2025, Chardonnay 2026 — citado pela marca como Chardonnay La Carrera, do Valle de Uco — e Malbec 2023.</p></details>
+      <details class="reveal"><summary data-ga-cta="faq:preco">Quanto vai custar?</summary><p>Preço ainda não foi divulgado pela marca — e a gente não inventa. Quem estiver no labirinto (Instagram/DM) recebe a informação em primeira mão quando ela existir.</p></details>
+      <details class="reveal"><summary data-ga-cta="faq:onde">Onde a Labriano vai estar?</summary><p>A bio da marca anuncia “Mendoza · São Paulo”. Endereço de loja e canais de venda ainda não foram publicados; o canal oficial confirmado é o Instagram @labriano_wines.</p></details>
     </div>
   </div>
 </section>
@@ -803,11 +919,11 @@ footer .big{will-change:transform}
 <footer>
   <p class="big">LABRIANO</p>
   <p><em style="font-family:var(--serif);font-size:19px">“El objetivo no es llegar al destino; es descubrir lo que hay mientras te perdés.”</em></p>
-  <p><a href="https://www.instagram.com/labriano_wines/" target="_blank" rel="noopener">@labriano_wines</a> · Mendoza · São Paulo · El laberinto se abre · 19.02.27</p>
+  <p><a href="https://www.instagram.com/labriano_wines/" target="_blank" rel="noopener" data-ga-cta="rodape:instagram">@labriano_wines</a> · Mendoza · São Paulo · El laberinto se abre · 19.02.27</p>
   <p style="max-width:640px;margin-inline:auto">Página de pré-lançamento. As garrafas da coleção são da imagem oficial da Labriano (safras e selos Descorchados 2027 conforme o material da marca); as demais imagens são ilustrações no estilo surrealista do @labriano_wines. Preços e canais de venda serão anunciados pela própria Labriano.</p>
 </footer>
 
-<div class="sticky-cta"><a class="btn btn-gold" href="https://www.instagram.com/labriano_wines/" target="_blank" rel="noopener" aria-label="Entrar na lista de espera no Instagram">Lista de espera →</a></div>
+<div class="sticky-cta" id="stickyCta"><a class="btn btn-gold" href="#interesse" data-ga-cta="flutuante:mensagem-pronta" aria-label="Preparar mensagem para entrar na lista de espera pelo Instagram">Lista de espera →</a></div>
 <div class="toast" id="toast">Mensagem copiada — cole na DM do @labriano_wines 🌀</div>
 
 <script>
@@ -1017,13 +1133,62 @@ function tick(){
   document.getElementById("heroDays").textContent=days;
 }
 tick();setInterval(tick,1000);
+// ===== conversão: Instagram é o canal oficial da lista de espera =====
+// waitlistMode "instagram-dm": a página prepara a mensagem e o visitante a
+// envia na DM; nenhuma inscrição é simulada aqui. Uma futura lista própria
+// (só com aprovação do cliente) troca este modo e o destino dos CTAs
+// marcados com data-ga-cta, sem redesenhar a experiência.
+var LABRIANO_CONVERSION={
+  waitlistMode:"instagram-dm",
+  instagramUrl:"https://www.instagram.com/labriano_wines/",
+  instagramHandle:"@labriano_wines",
+  opening:"19.02.27"
+};
+// Mensuração (andaime): empilha cliques em window.dataLayer. Nada é enviado
+// enquanto não houver GTM/GA4 com ID real instalado na página.
+window.dataLayer=window.dataLayer||[];
+function trackCta(cta,extra){
+  var payload={event:"cta_click",cta:cta,channel:LABRIANO_CONVERSION.waitlistMode};
+  if(extra)for(var k in extra)payload[k]=extra[k];
+  window.dataLayer.push(payload);
+}
+document.addEventListener("click",function(e){
+  var el=e.target.closest?e.target.closest("[data-ga-cta]"):null;
+  if(el)trackCta(el.getAttribute("data-ga-cta"));
+});
+function buildInterestMessage(wineName,fromQuiz){
+  if(!wineName)return "Olá, Labriano! Quero entrar na lista de espera e ser avisado quando a venda abrir. A abertura é "+LABRIANO_CONVERSION.opening+", certo?";
+  if(fromQuiz)return "Olá, Labriano! Fiz o quiz na página e minha variedade recomendada foi o "+wineName+". Quero entrar na lista de espera e tenho interesse nele — podem me avisar quando a venda abrir?";
+  return "Olá, Labriano! Quero entrar na lista de espera e tenho interesse no "+wineName+". Podem me avisar quando a venda abrir?";
+}
+var toastEl=document.getElementById("toast"),toastTimer=0;
+function showToast(text){
+  toastEl.textContent=text;toastEl.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove("show")},3600);
+}
+function copyMessage(msg,btn){
+  function done(){
+    showToast("Mensagem copiada — cole na DM do "+LABRIANO_CONVERSION.instagramHandle+" 🌀");
+    if(btn){var old=btn.textContent;btn.textContent="Copiado ✓";
+      setTimeout(function(){btn.textContent=old},2200);}
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(msg).then(done).catch(function(){fallbackCopy(msg);done()});
+  }else{fallbackCopy(msg);done()}
+}
+function fallbackCopy(msg){
+  var t=document.createElement("textarea");t.value=msg;t.setAttribute("readonly","");
+  t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();
+  try{document.execCommand("copy")}catch(e){}
+  t.remove();
+}
 // quiz
 var wines={
-  petit:{name:"Petit Verdot 2023",c:"#5b2a9d",text:"Você é do caminho mais fundo do labirinto: intensidade, mistério e zero medo do escuro. Quando a porta abrir, é o Petit Verdot que vai estar esperando por você lá dentro."},
-  franc:{name:"Cabernet Franc 2025",c:"#a31621",text:"Você procura a curva que ninguém viu. O Cabernet Franc é a sua porta: elegância com segredo, para quem descobre antes de todo mundo — e conta depois."},
-  malbec:{name:"Malbec 2023",c:"#7a1f3d",text:"Você vai direto ao coração do labirinto. O Malbec, assinatura de Mendoza, é a sua saída: clássico, profundo e impossível de ignorar."},
-  rose:{name:"Rosé de Malbec 2025",c:"#e88ca0",text:"Sua saída é a luz entre as folhas. O Rosé de Malbec combina com o seu jeito de se perder: leveza sem perder o mistério, taça cheia e conversa longa."},
-  chardonnay:{name:"Chardonnay 2026",c:"#e8c877",text:"Você escolheu a saída dourada. O Chardonnay La Carrera, do Valle de Uco, é o seu portal de luz — brinde elegante para quem chega primeiro."}
+  petit:{slug:"petit-verdot",name:"Petit Verdot 2023",c:"#5b2a9d",text:"Você é do caminho mais fundo do labirinto: intensidade, mistério e zero medo do escuro. Quando a porta abrir, é o Petit Verdot que vai estar esperando por você lá dentro."},
+  franc:{slug:"cabernet-franc",name:"Cabernet Franc 2025",c:"#a31621",text:"Você procura a curva que ninguém viu. O Cabernet Franc é a sua porta: elegância com segredo, para quem descobre antes de todo mundo — e conta depois."},
+  malbec:{slug:"malbec",name:"Malbec 2023",c:"#7a1f3d",text:"Você vai direto ao coração do labirinto. O Malbec, assinatura de Mendoza, é a sua saída: clássico, profundo e impossível de ignorar."},
+  rose:{slug:"rose-de-malbec",name:"Rosé de Malbec 2025",c:"#e88ca0",text:"Sua saída é a luz entre as folhas. O Rosé de Malbec combina com o seu jeito de se perder: leveza sem perder o mistério, taça cheia e conversa longa."},
+  chardonnay:{slug:"chardonnay",name:"Chardonnay 2026",c:"#e8c877",text:"Você escolheu a saída dourada. O Chardonnay La Carrera, do Valle de Uco, é o seu portal de luz — brinde elegante para quem chega primeiro."}
 };
 var scores={},step=0,chosen="malbec";
 var steps=document.querySelectorAll(".q-step"),bars=document.querySelectorAll("#qProgress i");
@@ -1041,8 +1206,15 @@ document.querySelectorAll(".opt").forEach(function(btn){
       steps.forEach(function(s){s.classList.remove("active")});
       bars.forEach(function(b){b.classList.add("on")});
       document.getElementById("resultName").textContent=w.name;
-      document.getElementById("resultText").textContent=w.text+" Entre agora pelo Instagram e diga que quer ser dos primeiros — a abertura é 19.02.27.";
+      document.getElementById("resultText").textContent=w.text+" Manifeste interesse no "+w.name+" pela DM da Labriano — a abertura é 19.02.27 e quem está na lista sabe primeiro.";
       document.getElementById("resultOrb").style.setProperty("--c",w.c);
+      document.getElementById("resultMsg").textContent=buildInterestMessage(w.name,true);
+      var ig=document.getElementById("resultIg");
+      ig.textContent="Quero o "+w.name+" — via Instagram →";
+      ig.setAttribute("data-ga-cta","quiz:instagram:"+w.slug);
+      document.getElementById("copyBtn").setAttribute("data-ga-cta","quiz:copiar-mensagem:"+w.slug);
+      selectInterest(chosen,false);
+      trackCta("quiz:resultado:"+w.slug,{event:"quiz_result",wine:w.name});
       document.getElementById("result").classList.add("active");
     }
   });
@@ -1051,12 +1223,51 @@ document.getElementById("restart").addEventListener("click",function(){
   scores={};step=0;document.getElementById("result").classList.remove("active");showStep();
 });
 document.getElementById("copyBtn").addEventListener("click",function(){
-  var msg="Olá! Quero entrar no labirinto 🌀 Fiz o caminho na página da Labriano e minha variedade é "+wines[chosen].name+". Quero ser dos primeiros a saber da abertura em 19.02.27!";
-  var toast=document.getElementById("toast");
-  function done(){toast.classList.add("show");setTimeout(function(){toast.classList.remove("show")},3400)}
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(msg).then(done).catch(done)}
-  else{var t=document.createElement("textarea");t.value=msg;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(e){}t.remove();done()}
+  copyMessage(buildInterestMessage(wines[chosen].name,true),this);
 });
+// painel de interesse: seleção por variedade (cards da coleção, chips e quiz
+// compartilham o mesmo estado; nenhum dado é coletado ou enviado)
+var selectedInterest=null;
+function selectInterest(key,scroll){
+  selectedInterest=key&&wines[key]?key:null;
+  document.querySelectorAll(".chip[data-interest]").forEach(function(chip){
+    chip.setAttribute("aria-pressed",chip.getAttribute("data-interest")===selectedInterest?"true":"false");
+  });
+  var w=selectedInterest?wines[selectedInterest]:null;
+  document.getElementById("interestMsg").textContent=buildInterestMessage(w?w.name:null,false);
+  var ig=document.getElementById("interestIg");
+  ig.textContent=w?("Quero o "+w.name+" — via Instagram →"):"Abrir o Instagram →";
+  ig.setAttribute("data-ga-cta","interesse:instagram"+(w?":"+w.slug:""));
+  document.getElementById("interestCopy").setAttribute("data-ga-cta","interesse:copiar-mensagem"+(w?":"+w.slug:""));
+  if(scroll){
+    document.getElementById("interesse").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
+  }
+}
+document.querySelectorAll("[data-interest]").forEach(function(el){
+  el.addEventListener("click",function(){
+    var key=el.getAttribute("data-interest");
+    // chip já ativo desmarca (volta à mensagem genérica); card sempre seleciona e leva ao painel
+    if(el.classList.contains("chip")&&selectedInterest===key)selectInterest(null,false);
+    else selectInterest(key,el.classList.contains("wine-cta"));
+  });
+});
+document.getElementById("interestCopy").addEventListener("click",function(){
+  var w=selectedInterest?wines[selectedInterest]:null;
+  copyMessage(buildInterestMessage(w?w.name:null,false),this);
+});
+// botão flutuante some quando um convite grande já está na tela (sem poluir)
+(function(){
+  var sticky=document.getElementById("stickyCta");
+  if(!sticky||!("IntersectionObserver" in window))return;
+  var visible={};
+  var io2=new IntersectionObserver(function(es){
+    es.forEach(function(e){visible[e.target.id]=e.isIntersecting});
+    sticky.classList.toggle("hidden",!!(visible.interesse||visible.quiz||visible.abertura));
+  },{threshold:.18});
+  ["interesse","quiz","abertura"].forEach(function(id){
+    var el=document.getElementById(id);if(el)io2.observe(el);
+  });
+})();
 </script>
 </body>
 </html>
