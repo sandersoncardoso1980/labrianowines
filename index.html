@@ -85,9 +85,6 @@ h1 .thin{display:block;font-weight:500;font-size:.34em;letter-spacing:.62em;colo
 @media(max-width:900px){.value-grid{grid-template-columns:1fr 1fr}.value-grid div:nth-child(3){border-left:none;padding-left:0}}
 @media(max-width:560px){.value-grid{grid-template-columns:1fr}.value-grid div{border-left:none;padding:22px 0;border-top:1px solid var(--line)}.value-grid div:first-child{border-top:none}}
 .wine .kind{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:800;color:var(--gold2);margin-bottom:10px;position:relative}
-header .btn{max-width:46vw;line-height:1.3}
-@media(max-width:640px){header .btn{font-size:10px;padding:10px 14px;letter-spacing:.08em}}
-
 /* marquee */
 .marquee{border-block:1px solid var(--line);background:linear-gradient(90deg,var(--teal),#03100d,var(--cobalt));overflow:hidden;padding:16px 0}
 .marquee-track{display:flex;gap:0;width:max-content;animation:slide 36s linear infinite}
@@ -213,9 +210,12 @@ footer{border-top:1px solid var(--line);padding:56px clamp(20px,6vw,84px) 110px;
 footer .big{font-family:var(--display);font-weight:900;letter-spacing:.3em;font-size:clamp(22px,4.6vw,42px)}
 footer p{color:var(--muted);font-size:13.5px;margin-top:16px}
 footer a{color:var(--gold2);font-weight:700;padding:8px 4px;display:inline-block}
-.sticky-cta{position:fixed;left:14px;right:14px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:55;display:none}
-.sticky-cta a{width:100%;box-shadow:0 16px 44px rgba(0,0,0,.65)}
-@media(max-width:700px){.sticky-cta{display:block}footer{padding-bottom:150px}}
+.sticky-cta{position:fixed;right:14px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:55;display:none}
+.sticky-cta a{padding:10px 17px;min-height:44px;font-size:11px;letter-spacing:.1em;gap:7px;
+  background:linear-gradient(135deg,rgba(232,200,119,.94),rgba(201,162,75,.94) 55%,rgba(176,122,63,.94));
+  box-shadow:0 8px 24px rgba(0,0,0,.5);backdrop-filter:blur(4px)}
+.sticky-cta a::before{content:"";width:6px;height:6px;border-radius:50%;background:#1a1206;opacity:.65;flex:none}
+@media(max-width:700px){.sticky-cta{display:block}footer{padding-bottom:104px}}
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:70;background:var(--ivory);color:#141005;
   font-weight:800;font-size:14px;padding:14px 24px;border-radius:999px;opacity:0;pointer-events:none;transition:.35s;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -248,8 +248,9 @@ footer a{color:var(--gold2);font-weight:700;padding:8px 4px;display:inline-block
 .value-strip{background:linear-gradient(90deg,rgba(3,16,13,.9),rgba(6,46,51,.84) 55%,rgba(10,31,61,.9))}
 .marquee{background:linear-gradient(90deg,rgba(6,46,51,.88),rgba(3,16,13,.9),rgba(18,60,140,.82))}
 .marquee-track{animation:none;will-change:transform}
-.collection{background:radial-gradient(900px 520px at 85% -5%,rgba(27,79,163,.42),transparent 60%),
-  radial-gradient(700px 480px at 0% 100%,rgba(14,90,74,.38),transparent 60%),rgba(4,18,15,.86)}
+.collection{background:radial-gradient(900px 520px at 85% -5%,rgba(14,90,74,.42),transparent 60%),
+  radial-gradient(700px 480px at 0% 100%,rgba(10,70,72,.38),transparent 60%),
+  radial-gradient(520px 340px at 50% 42%,rgba(176,122,63,.10),transparent 65%),rgba(4,18,15,.88)}
 /* clip (não hidden) para não quebrar o palco sticky das garrafas */
 html,body{overflow-x:clip}
 .collection{overflow:clip}
@@ -302,28 +303,93 @@ footer .big{will-change:transform}
 .bottles-wrap{position:relative;height:340vh}
 .bottles-stage{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;
   gap:clamp(3px,1vh,12px);padding:74px 0 42px}
-.bottles-head{display:flex;justify-content:space-between;align-items:baseline;gap:18px;margin-bottom:4px}
+.bottles-head{display:flex;justify-content:space-between;align-items:baseline;gap:18px;margin-bottom:26px}
 .bottles-head p{font-family:var(--serif);font-style:italic;font-size:clamp(22px,3vw,33px);line-height:1.15;color:#fff}
 .bottles-head small{font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:800;color:var(--gold2);white-space:nowrap}
 .bottle-row{position:relative;display:flex;align-items:center;gap:clamp(14px,3vw,42px);
   padding:clamp(3px,.9vh,9px) 0;border-bottom:1px solid rgba(201,162,75,.16)}
 .bottle-row::before{content:"";position:absolute;left:-6%;top:50%;width:56%;height:190%;transform:translateY(-50%);
-  background:radial-gradient(closest-side,var(--c),transparent);opacity:.26;filter:blur(22px);pointer-events:none}
+  /* halo marfim/sálvia: separa o vidro escuro do fundo sem pintar o
+     palco com a cor do rótulo — que disputaria com o camaleão */
+  background:radial-gradient(ellipse 58% 88% at 40% 50%,rgba(244,236,217,.20),transparent 70%),
+    radial-gradient(ellipse 84% 100% at 30% 50%,rgba(63,125,90,.20),transparent 72%);
+  opacity:.55;filter:blur(22px);pointer-events:none}
 .bottle-img{position:relative;z-index:1;width:min(480px,46%,36.5vh);height:auto;flex:none;
-  filter:drop-shadow(0 18px 26px rgba(0,0,0,.55));will-change:transform}
+  filter:drop-shadow(0 18px 26px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(244,236,217,.13));will-change:transform}
 .bottle-info{position:relative;z-index:1;border-left:1px solid var(--gold);padding-left:clamp(12px,2vw,26px);will-change:transform,opacity}
 .bottle-info .kind{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;font-weight:800;color:var(--gold2);margin-bottom:5px}
 .bottle-info h3{font-family:var(--display);font-weight:700;font-size:clamp(20px,3.2vw,37px);line-height:1.14;letter-spacing:.05em}
 .bottle-info .vintage{letter-spacing:.44em;font-weight:700;color:var(--muted);margin-top:5px;font-size:clamp(12px,1.6vw,16px)}
 .bottle-seal{position:relative;z-index:1;width:clamp(62px,8.5vw,106px);height:auto;flex:none;margin-left:auto;
   filter:drop-shadow(0 10px 22px rgba(0,0,0,.5));will-change:transform}
+/* camaleão atravessando o fundo do palco, passo e cor amarrados ao scroll.
+   Assentado sobre uma fita-caminho do labirinto, com sombra de contato
+   sob as patas: parte da arte, não colado por cima. */
+.cham-layer{position:absolute;inset:0;z-index:0;pointer-events:none}
+.cham-wrap{position:absolute;left:50%;top:54%;width:min(1020px,94%);aspect-ratio:960/345;
+  transform:translate(-50%,-50%);will-change:transform}
+.cham-path{position:absolute;left:-12%;bottom:-5%;width:124%;height:auto;opacity:.85}
+.cham-shadow{position:absolute;bottom:4.5%;left:51%;width:52%;height:11%;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,.62),transparent 72%);filter:blur(3px)}
+#chamCanvas{position:absolute;inset:0;width:100%;height:100%;will-change:opacity}
+.bottles-head,.bottle-row{z-index:1}
+.bottle-info h3,.bottle-info .vintage,.bottle-info .kind,.bottles-head p,.bottles-head small{text-shadow:0 2px 18px rgba(2,8,6,.92),0 1px 4px rgba(2,8,6,.9)}
+/* Fundo da travessia: arte conceitual do perfil em camadas — mata
+   esmeralda profunda, fitas de labirinto, anéis, espiral, folhas
+   tropicais e a cordilheira. Só hues que o camaleão NUNCA assume
+   (ele passa por azul-ciano, índigo, vermelho, mostarda e violeta):
+   verde-esmeralda/teal escuro e desaturado + bronze/marfim em fio
+   fino. Assim o fundo contrasta com ele em cada fase, sem disputar
+   com as garrafas escuras nem com os textos em marfim. As fases de
+   luz respiram com o scroll (opacidade), as formas em parallax. */
+.bottles-stage{isolation:isolate}
+.bottles-bg{position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);
+  z-index:0;overflow:hidden;pointer-events:none;
+  background:radial-gradient(1100px 640px at 50% 52%,rgba(23,96,74,.34),transparent 68%),
+    linear-gradient(162deg,#06231b 0%,#03120e 52%,#041a16 100%);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.bg-phase{position:absolute;inset:0;opacity:0;will-change:opacity}
+/* azul-ciano: bronze quente + esmeralda funda */
+.ph-a{opacity:1;background:radial-gradient(760px 480px at 80% 16%,rgba(176,122,63,.20),transparent 62%),
+  radial-gradient(900px 560px at 10% 88%,rgba(14,90,74,.55),transparent 65%)}
+/* índigo: folha viva num canto, esmeralda no outro */
+.ph-b{background:radial-gradient(720px 460px at 14% 14%,rgba(47,158,99,.26),transparent 62%),
+  radial-gradient(900px 560px at 88% 84%,rgba(14,90,74,.52),transparent 65%)}
+/* vermelho: esmeralda complementar em cheio */
+.ph-c{background:radial-gradient(860px 540px at 82% 18%,rgba(20,110,80,.52),transparent 64%),
+  radial-gradient(640px 420px at 8% 92%,rgba(201,162,75,.13),transparent 62%)}
+/* mostarda: petrol/teal frio, o contraste mais forte da travessia */
+.ph-d{background:radial-gradient(880px 560px at 16% 16%,rgba(10,70,72,.68),transparent 64%),
+  radial-gradient(820px 520px at 86% 86%,rgba(14,90,74,.48),transparent 65%)}
+/* violeta: esmeralda + bronze, longe do roxo dele e do Petit Verdot */
+.ph-e{background:radial-gradient(760px 480px at 80% 14%,rgba(176,122,63,.18),transparent 62%),
+  radial-gradient(920px 560px at 10% 84%,rgba(20,110,80,.52),transparent 65%)}
+.bg-forms{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+.bg-rings{transform-origin:82% 20%}
+.bg-spiral{transform-origin:15% 78%}
+.bg-orb{position:absolute;border-radius:50%;will-change:transform}
+.bg-orb-ivory{width:74px;height:74px;left:9vw;top:13vh;opacity:.8;
+  background:radial-gradient(circle at 32% 28%,#fff9,#c9a24b 46%,#2a1a05 96%);box-shadow:0 0 40px rgba(201,162,75,.38)}
+.bg-orb-sage{width:44px;height:44px;right:13vw;bottom:17vh;opacity:.75;
+  background:radial-gradient(circle at 32% 28%,#fff9,#3f7d5a 46%,#06231b 96%);box-shadow:0 0 32px rgba(63,125,90,.45)}
+.bg-vignette{position:absolute;inset:0;
+  background:radial-gradient(120% 90% at 50% 48%,transparent 52%,rgba(2,10,8,.58) 100%),
+    linear-gradient(180deg,rgba(2,10,8,.5),transparent 18%,transparent 82%,rgba(2,10,8,.55))}
+.bottles-track{z-index:2}
+@media(max-width:700px){
+  .bg-forms{opacity:.78}
+  .bg-orb-ivory{width:50px;height:50px;left:6vw;top:11vh}
+  .bg-orb-sage{width:32px;height:32px;right:8vw}
+}
 .bottles-track{position:absolute;left:0;right:0;bottom:24px;height:3px;background:rgba(201,162,75,.18);border-radius:99px;overflow:hidden}
 .bottles-progress{height:100%;transform:scaleX(0);transform-origin:left center;
   background:linear-gradient(90deg,var(--gold2),var(--blue-glow),var(--leaf));box-shadow:0 0 16px rgba(232,200,119,.7);will-change:transform}
 @media(max-width:700px){
   .bottles-wrap{height:320vh}
-  .bottles-stage{padding-top:78px;gap:10px}
-  .bottles-head small{display:none}
+  .bottles-stage{padding-top:78px;gap:6px}
+  .bottles-head{flex-direction:column;align-items:flex-start;gap:2px}
+  .bottles-head small{white-space:normal}
   .bottle-row{gap:11px;padding:7px 0}
   .bottle-img{width:53%}
   .bottle-info{padding-left:11px}
@@ -331,6 +397,7 @@ footer .big{will-change:transform}
   .bottle-info h3{font-size:14.5px}
   .bottle-info .vintage{font-size:11px;letter-spacing:.3em;margin-top:3px}
   .bottle-seal{width:44px}
+  .cham-wrap{width:134%;top:55%}
 }
 @media(prefers-reduced-motion:reduce){
   #scrollStage,.hero-shapes,.flow-ribbon,.closing-spiral,.closing-rings{opacity:.35}
@@ -381,7 +448,6 @@ footer .big{will-change:transform}
   <nav>
     <a href="#colecao">Os 5 vinhos</a><a href="#quiz">Sua saída</a><a href="#caminho">O caminho</a><a href="#abertura">19.02.27</a>
   </nav>
-  <a class="btn btn-gold btn-sm" href="https://www.instagram.com/labriano_wines/" target="_blank" rel="noopener">Entrar na lista de espera no Instagram</a>
 </header>
 
 <!-- HERO -->
@@ -452,12 +518,12 @@ footer .big{will-change:transform}
 <!-- COLEÇÃO -->
 <section class="collection" id="colecao">
   <svg class="flow-ribbon flow-a" viewBox="0 0 1400 360" preserveAspectRatio="none" fill="none" aria-hidden="true">
-    <path d="M-60 290 C260 40 480 350 760 160 S1240 10 1480 230" stroke="#1b4fa3" stroke-width="72" stroke-linecap="round" opacity=".5"/>
-    <path d="M-60 290 C260 40 480 350 760 160 S1240 10 1480 230" stroke="#e8c877" stroke-width="3" stroke-dasharray="2 15" stroke-linecap="round"/>
+    <path d="M-60 290 C260 40 480 350 760 160 S1240 10 1480 230" stroke="#0f4d5c" stroke-width="72" stroke-linecap="round" opacity=".48"/>
+    <path d="M-60 290 C260 40 480 350 760 160 S1240 10 1480 230" stroke="#c9a24b" stroke-width="2.5" stroke-dasharray="2 15" stroke-linecap="round" opacity=".7"/>
   </svg>
   <svg class="flow-ribbon flow-b" viewBox="0 0 1400 360" preserveAspectRatio="none" fill="none" aria-hidden="true">
     <path d="M-60 70 C300 320 520 -20 800 190 S1260 350 1480 110" stroke="#0e5a4a" stroke-width="60" stroke-linecap="round" opacity=".48"/>
-    <path d="M-60 70 C300 320 520 -20 800 190 S1260 350 1480 110" stroke="#2f7bff" stroke-width="3" stroke-dasharray="2 15" stroke-linecap="round"/>
+    <path d="M-60 70 C300 320 520 -20 800 190 S1260 350 1480 110" stroke="#3f7d5a" stroke-width="2.5" stroke-dasharray="2 15" stroke-linecap="round" opacity=".8"/>
   </svg>
   <div class="wrap">
     <p class="eyebrow reveal">A coleção · 5 formas de perderse</p>
@@ -468,9 +534,75 @@ footer .big{will-change:transform}
 
     <div class="bottles-wrap" id="bottlesWrap">
       <div class="bottles-stage">
+        <!-- fundo conceitual da travessia: mata esmeralda, fitas de labirinto,
+             anéis, espiral, folhas e cordilheira — hues que o camaleão nunca
+             assume, respirando com o scroll em contraste com a cor dele -->
+        <div class="bottles-bg" aria-hidden="true">
+          <i class="bg-phase ph-a"></i><i class="bg-phase ph-b"></i><i class="bg-phase ph-c"></i><i class="bg-phase ph-d"></i><i class="bg-phase ph-e"></i>
+          <svg class="bg-forms bg-ribbons" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+            <path d="M-120 700 C260 300 520 860 860 520 S1300 160 1580 460" stroke="#0d4a3a" stroke-width="96" stroke-linecap="round" opacity=".52"/>
+            <path d="M-120 700 C260 300 520 860 860 520 S1300 160 1580 460" stroke="#f4ecd9" stroke-width="2.5" stroke-dasharray="2 15" stroke-linecap="round" opacity=".38"/>
+            <path d="M-140 210 C300 560 560 60 920 360 S1330 720 1600 400" stroke="#083528" stroke-width="68" stroke-linecap="round" opacity=".58"/>
+            <path d="M-140 210 C300 560 560 60 920 360 S1330 720 1600 400" stroke="#3f7d5a" stroke-width="2.5" stroke-dasharray="2 15" stroke-linecap="round" opacity=".55"/>
+            <g fill="#f4ecd9">
+              <circle cx="240" cy="150" r="2.6" opacity=".55"/><circle cx="470" cy="96" r="2" opacity=".45"/>
+              <circle cx="760" cy="170" r="2.4" opacity=".5"/><circle cx="1050" cy="90" r="2" opacity=".4"/>
+              <circle cx="360" cy="330" r="2" opacity=".4"/><circle cx="1180" cy="330" r="2.4" opacity=".45"/>
+              <circle cx="620" cy="760" r="2.2" opacity=".4"/><circle cx="940" cy="800" r="2" opacity=".38"/>
+            </g>
+          </svg>
+          <svg class="bg-forms bg-rings" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+            <circle cx="1180" cy="180" r="212" stroke="#17604a" stroke-width="28" stroke-dasharray="430 150 260 493" opacity=".48"/>
+            <circle cx="1180" cy="180" r="152" stroke="#8a6a34" stroke-width="3" stroke-dasharray="150 70 300 435" opacity=".75"/>
+            <circle cx="1180" cy="180" r="106" stroke="#3f7d5a" stroke-width="13" stroke-dasharray="240 190 120 116" opacity=".45"/>
+          </svg>
+          <svg class="bg-forms bg-spiral" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+            <g transform="translate(216 702) scale(1.55)">
+              <path d="M0 0 c12-2 18 9 12 20 c-8 15-32 16-45 3 c-17-17-11-50 12-65 c29-19 71-3 84 30 c15 39-9 81-51 90 c-46 10-92-24-97-72" stroke="#3f7d5a" stroke-width="6" stroke-linecap="round" opacity=".65"/>
+              <path d="M0 0 c12-2 18 9 12 20 c-8 15-32 16-45 3 c-17-17-11-50 12-65 c29-19 71-3 84 30 c15 39-9 81-51 90 c-46 10-92-24-97-72" stroke="#c9a24b" stroke-width="2" stroke-dasharray="1 10" stroke-linecap="round" opacity=".7"/>
+            </g>
+          </svg>
+          <svg class="bg-forms bg-leaves" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+            <g transform="translate(-70 -46) rotate(24) scale(2.1)">
+              <path d="M6 146 C34 52 104 6 192 14 C176 96 104 152 6 146 Z" fill="#0a3d2c" opacity=".82"/>
+              <path d="M14 140 C70 92 128 52 186 20" stroke="#2f7a52" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+            </g>
+            <g transform="translate(1120 -120) rotate(118) scale(1.7)">
+              <path d="M6 146 C34 52 104 6 192 14 C176 96 104 152 6 146 Z" fill="#0a3d2c" opacity=".78"/>
+              <path d="M14 140 C70 92 128 52 186 20" stroke="#2f7a52" stroke-width="3.5" stroke-linecap="round" opacity=".75"/>
+            </g>
+            <g transform="translate(1210 640) rotate(-32) scale(2)">
+              <path d="M6 146 C34 52 104 6 192 14 C176 96 104 152 6 146 Z" fill="#083528" opacity=".85"/>
+              <path d="M14 140 C70 92 128 52 186 20" stroke="#2f7a52" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
+            </g>
+            <g transform="translate(-120 560) rotate(-64) scale(1.45)">
+              <path d="M6 146 C34 52 104 6 192 14 C176 96 104 152 6 146 Z" fill="#0a3d2c" opacity=".72"/>
+              <path d="M14 140 C70 92 128 52 186 20" stroke="#2f7a52" stroke-width="3.5" stroke-linecap="round" opacity=".65"/>
+            </g>
+          </svg>
+          <svg class="bg-forms bg-mountains" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+            <path d="M-40 900 L180 742 L340 818 L540 700 L720 806 L920 716 L1100 822 L1280 736 L1480 842 L1480 900 Z" fill="#07332a" opacity=".72"/>
+            <path d="M180 742 L340 818 L540 700 L720 806 L920 716 L1100 822 L1280 736" stroke="#3f7d5a" stroke-width="2.5" stroke-linejoin="round" opacity=".5"/>
+            <path d="M-40 900 L240 806 L460 868 L700 788 L960 872 L1200 800 L1480 880 L1480 900 Z" fill="#04241c" opacity=".92"/>
+          </svg>
+          <div class="bg-orb bg-orb-ivory"></div>
+          <div class="bg-orb bg-orb-sage"></div>
+          <div class="bg-vignette"></div>
+        </div>
+        <div class="cham-layer" aria-hidden="true">
+          <div class="cham-wrap" id="chamWrap">
+            <svg class="cham-path" viewBox="0 0 1200 90" fill="none">
+              <path d="M-30 58 C220 18 420 84 640 46 S1020 8 1230 44" stroke="#0d4a3a" stroke-width="30" stroke-linecap="round" opacity=".68"/>
+              <path d="M-30 58 C220 18 420 84 640 46 S1020 8 1230 44" stroke="#062e33" stroke-width="30" stroke-linecap="round" opacity=".42" transform="translate(0 7)"/>
+              <path d="M-30 58 C220 18 420 84 640 46 S1020 8 1230 44" stroke="#f4ecd9" stroke-width="2" stroke-dasharray="2 13" stroke-linecap="round" opacity=".5"/>
+            </svg>
+            <div class="cham-shadow" id="chamShadow"></div>
+            <canvas id="chamCanvas" width="960" height="345"></canvas>
+          </div>
+        </div>
         <div class="bottles-head">
           <p>As garrafas oficiais, atravessando o labirinto.</p>
-          <small>Role — elas avançam com você →</small>
+          <small>Role: as garrafas avançam, o camaleão atravessa e muda de cor</small>
         </div>
         <div class="bottle-row" style="--c:#5b2a9d">
           <img class="bottle-img" src="assets/garrafa-petit-verdot-2023.webp" alt="Garrafa oficial Labriano Petit Verdot 2023 deitada, rótulo surrealista violeta com coruja e mata tropical" loading="lazy">
@@ -675,7 +807,7 @@ footer .big{will-change:transform}
   <p style="max-width:640px;margin-inline:auto">Página de pré-lançamento. As garrafas da coleção são da imagem oficial da Labriano (safras e selos Descorchados 2027 conforme o material da marca); as demais imagens são ilustrações no estilo surrealista do @labriano_wines. Preços e canais de venda serão anunciados pela própria Labriano.</p>
 </footer>
 
-<div class="sticky-cta"><a class="btn btn-gold" href="https://www.instagram.com/labriano_wines/" target="_blank" rel="noopener">Entrar na lista de espera no Instagram · 19.02.27</a></div>
+<div class="sticky-cta"><a class="btn btn-gold" href="https://www.instagram.com/labriano_wines/" target="_blank" rel="noopener" aria-label="Entrar na lista de espera no Instagram">Lista de espera →</a></div>
 <div class="toast" id="toast">Mensagem copiada — cole na DM do @labriano_wines 🌀</div>
 
 <script>
@@ -704,6 +836,57 @@ document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
   var portalsImg=q("#portalsImg"),quizImg=q(".quiz-side img");
   var bottlesWrap=q("#bottlesWrap"),bottlesProgress=q("#bottlesProgress");
   var bottleRows=qa(".bottle-row").map(function(r){return{img:r.querySelector(".bottle-img"),info:r.querySelector(".bottle-info"),seal:r.querySelector(".bottle-seal")}});
+  // camaleão: 48 quadros limpos do vídeo (só o fundo branco removido,
+  // nenhuma cor alterada) em sprite; o scroll
+  // avança o passo e a onda de cor, reversível; crossfade entre quadros
+  var chamCanvas=q("#chamCanvas"),chamWrap=q("#chamWrap"),chamShadow=q("#chamShadow");
+  // fundo da travessia: fases de luz esmeralda/teal (nunca a cor dele)
+  // + formas conceituais em parallax, tudo amarrado ao mesmo progresso
+  var bgPhases=qa(".bg-phase"),bgRibbons=q(".bg-ribbons"),bgRings=q(".bg-rings"),
+      bgSpiral=q(".bg-spiral"),bgLeaves=q(".bg-leaves"),bgMountains=q(".bg-mountains"),
+      bgOrbIvory=q(".bg-orb-ivory"),bgOrbSage=q(".bg-orb-sage");
+  function paintBackdrop(bp){
+    for(var pi=0;pi<bgPhases.length;pi++){
+      var c=pi/(bgPhases.length-1);
+      bgPhases[pi].style.opacity=Math.max(0,1-Math.abs(bp-c)*4);
+    }
+    if(reduce)return;
+    var d=bp-.5;
+    set(bgRibbons,"translate3d("+(d*-52)+"px,"+(d*34)+"px,0) rotate("+(d*-2.4)+"deg) scale(1.05)");
+    set(bgRings,"translate3d("+(d*30)+"px,"+(d*-22)+"px,0) rotate("+(d*26)+"deg) scale(1.03)");
+    set(bgSpiral,"rotate("+(bp*64)+"deg) scale("+(1+bp*.1)+")");
+    set(bgLeaves,"translate3d("+(d*40)+"px,"+(d*-30)+"px,0) rotate("+(d*2)+"deg) scale(1.04)");
+    set(bgMountains,"translate3d(0,"+(d*-20)+"px,0) scale(1.03)");
+    set(bgOrbIvory,"translate3d("+(d*64)+"px,"+(d*46)+"px,0) scale("+(1+Math.sin(bp*Math.PI)*.16)+")");
+    set(bgOrbSage,"translate3d("+(d*-58)+"px,"+(d*-40)+"px,0) scale("+(1+Math.cos(bp*Math.PI)*.14)+")");
+  }
+  if(reduce)paintBackdrop(.66); // quadro estático mostarda sobre petrol/esmeralda
+  var chamCtx=chamCanvas?chamCanvas.getContext("2d"):null;
+  var CHAM_FRAMES=48,CHAM_COLS=6,CHAM_W=960,CHAM_H=345;
+  var chamImg=new Image(),chamReady=false,chamPos=reduce?30:0,chamDrawn=-1;
+  function drawCham(pos){
+    if(!chamReady||!chamCtx)return;
+    if(Math.abs(pos-chamDrawn)<.015)return;
+    chamDrawn=pos;
+    var i=Math.min(CHAM_FRAMES-2,Math.floor(pos)),f=pos-i;
+    chamCtx.clearRect(0,0,CHAM_W,CHAM_H);
+    chamCtx.globalAlpha=1;
+    chamCtx.drawImage(chamImg,(i%CHAM_COLS)*CHAM_W,Math.floor(i/CHAM_COLS)*CHAM_H,CHAM_W,CHAM_H,0,0,CHAM_W,CHAM_H);
+    if(f>.02){
+      chamCtx.globalAlpha=f;
+      var j=i+1;
+      chamCtx.drawImage(chamImg,(j%CHAM_COLS)*CHAM_W,Math.floor(j/CHAM_COLS)*CHAM_H,CHAM_W,CHAM_H,0,0,CHAM_W,CHAM_H);
+      chamCtx.globalAlpha=1;
+    }
+  }
+  chamImg.onload=function(){chamReady=true;chamDrawn=-1;drawCham(chamPos)};
+  var chamStarted=false;
+  function loadCham(){if(!chamStarted){chamStarted=true;chamImg.src="assets/camaleao-sprite.webp"}}
+  if(bottlesWrap&&"IntersectionObserver" in window){
+    var chamIO=new IntersectionObserver(function(es){if(es[0].isIntersecting){loadCham();chamIO.disconnect()}},{rootMargin:"1400px 0px"});
+    chamIO.observe(bottlesWrap);
+    setTimeout(loadCham,3500);
+  }else loadCham();
   var wineOrbs=qa(".wine .orb"),wineCards=qa(".wine");
   var pathSteps=q("#pathSteps"),stepsProgress=q("#stepsProgress");
   var countSec=q("#abertura"),closingSpiral=q("#closingSpiral"),closingRings=q("#closingRings");
@@ -762,6 +945,20 @@ document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
       var br=bottlesWrap.getBoundingClientRect();
       var bprog=clamp((-br.top+vh*.1)/Math.max(1,br.height-vh));
       set(bottlesProgress,"scaleX("+bprog+")");
+      paintBackdrop(bprog); // o fundo respira em contraste com a cor atual dele
+      // o camaleão dá um passo a cada rolagem, em contracorrente às
+      // garrafas, mudando de cor em onda — cores reais do vídeo, sem filtro
+      if(!reduce){ // reduced-motion: quadro único estático, sem scrub
+        chamPos=bprog*(CHAM_FRAMES-1);
+        drawCham(chamPos);
+      }
+      if(chamCanvas&&!reduce){
+        var cin=clamp(bprog/.05);
+        chamCanvas.style.opacity=.3+.7*cin;
+        set(chamWrap,"translate(-50%,calc(-50% + "+((bprog-.5)*-14)+"px)) scale("+(1.02-bprog*.02)+")");
+        // sombra de contato acompanha o corpo atravessando o quadro
+        if(chamShadow)chamShadow.style.left=((.77-.42*bprog)*100-26)+"%";
+      }
       for(var bi=0;bi<bottleRows.length;bi++){
         var lp=clamp((bprog*5.6-bi)/1.1);
         var e=1-Math.pow(1-lp,3); // easeOutCubic
